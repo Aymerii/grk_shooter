@@ -110,15 +110,33 @@ func _physics_process(delta: float) -> void:
 	
 	choisir_animation()
 	
+func calculer_vue() -> String:
+	var vers_joueur = player.global_position - global_position
+	vers_joueur.y = 0
+	vers_joueur = vers_joueur.normalized()
+	
+	var angle = rad_to_deg(direction.signed_angle_to(vers_joueur, Vector3.UP))
+	
+	if abs(angle) <= 45:
+		return "face"
+	elif abs(angle) >= 135:
+		return "dos"
+	elif angle > 0:
+		return "profil"
+	else:
+		return "profil2"
+	
+		
 func choisir_animation():
 	if dead:
 		return
-	elif animated_sprite_3d.animation == "attack" and animated_sprite_3d.is_playing():
+	var vue = calculer_vue()
+	if animated_sprite_3d.animation.begins_with("attack") and animated_sprite_3d.is_playing():
 		return
 	elif direction == Vector3.ZERO:
-		animated_sprite_3d.play("idle")
+		animated_sprite_3d.play("idle_" + vue)
 	else:
-		animated_sprite_3d.play("walk")
+		animated_sprite_3d.play("walk_" + vue)
 	
 	
 func voit_joueur() -> bool:
@@ -136,7 +154,7 @@ func attempt_to_kill_player():
 	if voit_joueur() and can_attack and !player.dead:
 		can_attack = false
 		player.hit(self) #va permettre de dire a player quel enemy hit 
-		animated_sprite_3d.play("attack")
+		animated_sprite_3d.play("attack_" + calculer_vue())
 		attack_timer.start()
 		
 func _on_attack_timer_timeout() -> void:

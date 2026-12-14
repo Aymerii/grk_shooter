@@ -94,9 +94,14 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="AmmoLabel" type="Label" parent="CanvasLayer/GunBase" unique_id=1319061263]
-layout_mode = 0
-offset_right = 89.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.5
+offset_right = 0.5
 offset_bottom = 23.0
+grow_horizontal = 2
 
 [node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=1986824611]
 anchors_preset = 8

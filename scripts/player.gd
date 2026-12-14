@@ -22,7 +22,7 @@ var current_ammo = 7
 var mode = "fight"
 
 #PARAMETRE CONFIG JEU
-const MOUSE_SENS = 0.05
+var MOUSE_SENS = 0.05
 
 #ON/OFF
 var can_shoot = true

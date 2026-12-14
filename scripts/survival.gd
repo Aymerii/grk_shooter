@@ -18,6 +18,7 @@ var vague_num = 1
 
 func _ready() -> void:
 	vague_enemy(nbr_enemyMax) #vague 1
+	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
 	
 func _process(delta: float) -> void:
 	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)
@@ -26,7 +27,9 @@ func _process(delta: float) -> void:
 	$HUD_InGame/ShieldLabel.text = "Shield : " + str(player.shield)
 	
 	if Input.is_action_just_pressed("exit"):
-		get_tree().quit()
+		get_tree().paused = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		$HUD_Pause.visible = true
 		
 	if vague_num > vague_MAX: 
 		get_tree().quit()
@@ -79,6 +82,21 @@ func _on_boost_2_pressed() -> void:
 func _on_boost_3_pressed() -> void:
 	player.max_ammo += 2
 	bonus_choisi.emit()
+	
+
+func _on_bouton_reprendre_pressed() -> void:
+	$HUD_Pause.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	get_tree().paused = false
+
+func _on_bouton_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	
+func _on_sensi_slider_value_changed(value: float) -> void:
+	player.MOUSE_SENS = value
+	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(value)
+	
 	
 #A FAIRE
 #============= PROBLEMES ==========#

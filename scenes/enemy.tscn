@@ -1,25 +1,56 @@
 [gd_scene format=3 uid="uid://dqj1563wkpedw"]
 
 [ext_resource type="Script" uid="uid://dielpllihhofp" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://b1b0vh7cs74ks" path="res://assets/monsters/ratman/dos/ratman_attack1.png" id="2_2sbpf"]
 [ext_resource type="Texture2D" uid="uid://fv2lmikjtaky" path="res://assets/monsters/ratman/face/ratman_attack1.png" id="2_j0cyh"]
 [ext_resource type="AudioStream" uid="uid://d288572pv8v83" path="res://assets/sons/monster_die.wav" id="3_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://p2kfgmmrmsut" path="res://assets/monsters/ratman/dos/ratman_attack2.png" id="3_78kod"]
 [ext_resource type="Texture2D" uid="uid://cu2ddycwgdapc" path="res://assets/monsters/ratman/face/ratman_attack2.png" id="3_g0wcc"]
 [ext_resource type="Texture2D" uid="uid://2ioglcjlfwej" path="res://assets/monsters/ratman/death/ratman_death1.png" id="4_s1ycm"]
 [ext_resource type="Texture2D" uid="uid://dyb0wjyf56avu" path="res://assets/monsters/ratman/death/ratman_death2.png" id="5_shcg2"]
+[ext_resource type="Texture2D" uid="uid://cafi07ssglwy2" path="res://assets/monsters/ratman/profil/ratman_attack1.png" id="6_605iw"]
 [ext_resource type="Texture2D" uid="uid://ur8h3eshw7ao" path="res://assets/monsters/ratman/death/ratman_death3.png" id="6_ile5s"]
 [ext_resource type="Texture2D" uid="uid://cyif2iwrub11k" path="res://assets/monsters/ratman/death/ratman_death4.png" id="7_1x4g4"]
+[ext_resource type="Texture2D" uid="uid://3f16rkpxuaem" path="res://assets/monsters/ratman/profil/ratman_attack2.png" id="7_x6q4o"]
 [ext_resource type="Texture2D" uid="uid://crgxoqt1rg7d2" path="res://assets/monsters/ratman/death/ratman_death5.png" id="8_2pwtc"]
+[ext_resource type="Texture2D" uid="uid://gkdy8c0jg5r" path="res://assets/monsters/ratman/profil2/ratman_attack1.png" id="8_2tuss"]
+[ext_resource type="Texture2D" uid="uid://cpyb38o4oawrx" path="res://assets/monsters/ratman/profil2/ratman_attack2.png" id="9_7v6cf"]
 [ext_resource type="Texture2D" uid="uid://bkelg7l4x3hn5" path="res://assets/monsters/ratman/death/ratman_death6.png" id="9_rogs8"]
 [ext_resource type="Texture2D" uid="uid://bode1er2bvp1r" path="res://assets/monsters/ratman/face/ratman_idle1.png" id="10_g0wcc"]
 [ext_resource type="Texture2D" uid="uid://b0d87xm6o43dy" path="res://assets/monsters/ratman/face/ratman_walk1.png" id="10_wrm80"]
 [ext_resource type="Texture2D" uid="uid://dwx7seumms3mv" path="res://assets/monsters/ratman/face/ratman_walk2.png" id="11_6awcb"]
 [ext_resource type="Texture2D" uid="uid://c4re5icmdlihk" path="res://assets/monsters/ratman/face/ratman_walk3.png" id="12_wjec0"]
 [ext_resource type="Texture2D" uid="uid://kgpl8vaq4gxh" path="res://assets/monsters/ratman/face/ratman_walk4.png" id="13_i4rgx"]
+[ext_resource type="Texture2D" uid="uid://cvweeeuifphkx" path="res://assets/monsters/ratman/dos/ratman_idle1.png" id="16_vab5u"]
+[ext_resource type="Texture2D" uid="uid://b3rlum1hmxbuk" path="res://assets/monsters/ratman/profil2/ratman_idle1.png" id="18_qiusc"]
+[ext_resource type="Texture2D" uid="uid://33m11jvnyi5j" path="res://assets/monsters/ratman/dos/ratman_walk1.png" id="19_5ie7m"]
+[ext_resource type="Texture2D" uid="uid://drjxr5naasuht" path="res://assets/monsters/ratman/dos/ratman_walk2.png" id="20_ya47j"]
+[ext_resource type="Texture2D" uid="uid://bttu7sxcxx7og" path="res://assets/monsters/ratman/dos/ratman_walk3.png" id="21_hyejq"]
+[ext_resource type="Texture2D" uid="uid://dxda7udjkj6c7" path="res://assets/monsters/ratman/dos/ratman_walk4.png" id="22_j0dkt"]
+[ext_resource type="Texture2D" uid="uid://c5nua7mpt062t" path="res://assets/monsters/ratman/profil/ratman_walk1.png" id="27_sdxul"]
+[ext_resource type="Texture2D" uid="uid://do2unpsa7augp" path="res://assets/monsters/ratman/profil/ratman_walk2.png" id="28_e7lhw"]
+[ext_resource type="Texture2D" uid="uid://c18a1skj6jo1d" path="res://assets/monsters/ratman/profil/ratman_walk3.png" id="29_gst0f"]
+[ext_resource type="Texture2D" uid="uid://bh8m4ocegqphr" path="res://assets/monsters/ratman/profil/ratman_walk4.png" id="30_sm4rh"]
+[ext_resource type="Texture2D" uid="uid://obfy3lndru6m" path="res://assets/monsters/ratman/profil2/ratman_walk1.png" id="31_5lniq"]
+[ext_resource type="Texture2D" uid="uid://ctmmxkmmvyp3r" path="res://assets/monsters/ratman/profil2/ratman_walk2.png" id="32_7w3jn"]
+[ext_resource type="Texture2D" uid="uid://d24vera4qbspr" path="res://assets/monsters/ratman/profil2/ratman_walk3.png" id="33_uiwvf"]
+[ext_resource type="Texture2D" uid="uid://cn5gn3daj1tfp" path="res://assets/monsters/ratman/profil2/ratman_walk4.png" id="34_0pw1s"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2sbpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_78kod")
+}],
+"loop": 1,
+"name": &"attack_dos",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_j0cyh")
@@ -28,7 +59,29 @@ animations = [{
 "texture": ExtResource("3_g0wcc")
 }],
 "loop": 0,
-"name": &"attack",
+"name": &"attack_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_605iw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x6q4o")
+}],
+"loop": 1,
+"name": &"attack_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_2tuss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7v6cf")
+}],
+"loop": 1,
+"name": &"attack_profil2",
 "speed": 5.0
 }, {
 "frames": [{
@@ -56,10 +109,43 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("16_vab5u")
+}],
+"loop": 1,
+"name": &"idle_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("10_g0wcc")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"idle_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_qiusc")
+}],
+"loop": 1,
+"name": &"idle_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_5ie7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ya47j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hyejq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_j0dkt")
+}],
+"loop": 1,
+"name": &"walk_dos",
 "speed": 5.0
 }, {
 "frames": [{
@@ -76,8 +162,42 @@ animations = [{
 "texture": ExtResource("13_i4rgx")
 }],
 "loop": 1,
-"name": &"walk",
+"name": &"walk_face",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_sdxul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_e7lhw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_gst0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_sm4rh")
+}],
+"loop": 1,
+"name": &"walk_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_5lniq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_7w3jn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_uiwvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_0pw1s")
+}],
+"loop": 1,
+"name": &"walk_profil2",
+"speed": 5.0
 }]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1361488579 groups=["enemy"]]
@@ -95,8 +215,8 @@ pixel_size = 0.028
 billboard = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"idle"
-autoplay = "walk"
+animation = &"walk_face"
+autoplay = "walk_face"
 
 [node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=1192609013]
 stream = ExtResource("3_4ra3w")
