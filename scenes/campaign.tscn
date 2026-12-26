@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://brkl67bvju1wq" path="res://scripts/campaign.gd" id="1_8c0w4"]
 [ext_resource type="Texture2D" uid="uid://b53i7e7xkr4gn" path="res://assets/environment/floor_wood_planks.png" id="2_giq8n"]
+[ext_resource type="PackedScene" uid="uid://cnhw1d2jate20" path="res://scenes/hindring.tscn" id="4_8c0w4"]
 [ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="4_22kpy"]
 [ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="5_4qwaf"]
 
@@ -380,7 +381,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 26)
 
 [node name="Enemy" type="Node3D" parent="." unique_id=715043901]
 
-[node name="Enemy1" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("5_4qwaf")]
+[node name="Enemy" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("4_8c0w4")]
+attack_range = 2.0
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Salle2/Zone1")
+
+[node name="Enemy1" parent="Enemy" unique_id=710025708 node_paths=PackedStringArray("zone") instance=ExtResource("5_4qwaf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3)
 mode_jeu = "campagne"
 zone = NodePath("../../Environment/Salle2/Zone1")
@@ -501,6 +507,36 @@ text = "Reprendre"
 [node name="BoutonMenu" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=905920445]
 layout_mode = 2
 text = "Menu principal"
+
+[node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=605071333]
+
+[node name="HpLabel" type="Label" parent="HUD_InGame" unique_id=1486345735]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="ShieldLabel" type="Label" parent="HUD_InGame" unique_id=548275671]
+offset_top = 33.0
+offset_right = 40.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.047459096, 0.19005978, 0.9999998, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="DegatLabel" type="Label" parent="HUD_InGame" unique_id=1610279724]
+offset_top = 65.0
+offset_right = 85.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Nbr_enemyLabel" type="Label" parent="HUD_InGame" unique_id=1283124558]
+offset_left = 525.0
+offset_top = 1.0
+offset_right = 565.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1.5161187e-06, 0.6480731, 0.16167644, 1)
+theme_override_font_sizes/font_size = 20
 
 [connection signal="body_entered" from="Environment/Sortie/FinNiveau" to="." method="_on_fin_niveau_body_entered"]
 [connection signal="pressed" from="HUD_FinNiveau/VBoxContainer/BoutonSuivant" to="." method="_on_bouton_suivant_pressed"]

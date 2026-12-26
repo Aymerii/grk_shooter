@@ -19,6 +19,7 @@ var vague_num = 1
 func _ready() -> void:
 	vague_enemy(nbr_enemyMax) #vague 1
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
+	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
 	
 func _process(delta: float) -> void:
 	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)

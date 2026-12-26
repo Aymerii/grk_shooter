@@ -7,13 +7,13 @@ extends CharacterBody3D
 
 #PARAMETRE ENEMY
 #caracteristiques
-var hp = 50
-var shield = 0
-var vitesse_patrouille = 2.0
-var vitesse_poursuite = 4.0
+@export var hp = 50
+@export var shield = 0
+@export var vitesse_patrouille = 2.0
+@export var vitesse_poursuite = 4.0
 var move_speed = vitesse_patrouille
-var attack_range = 2.0
-var damage = 10
+@export var attack_range = 5.0
+@export var damage = 10
 #actions
 var dead = false
 var can_attack = true
@@ -46,9 +46,13 @@ func _physics_process(delta: float) -> void:
 		direction = player.global_position - global_position
 		direction.y = 0.0
 		direction = direction.normalized()
+		
+		if global_position.distance_to(player.global_position) <= attack_range and voit_joueur():
+			direction = Vector3.ZERO
 	
 	if mode_jeu == "campagne":
 		move_speed = vitesse_patrouille
+		var a_portee = global_position.distance_to(player.global_position) <= attack_range
 		
 		if direction == Vector3.ZERO:
 			pass #animation a mettre en idle
@@ -63,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			etat = "retour"
 		
 		#si player entre dans la zone et que enemy etait en patrouille/retour/recherche et qu'il voit le joueur -> poursuit
-		if (etat == "patrouille" or etat == "retour" or etat == "recherche") and zone.overlaps_body(player) and voit_joueur():
+		if (etat == "patrouille" or etat == "retour" or etat == "recherche") and (zone.overlaps_body(player) or a_portee) and voit_joueur():
 			etat = "poursuite"
 			
 		if etat == "poursuite":
@@ -74,6 +78,8 @@ func _physics_process(delta: float) -> void:
 				direction = player.global_position - global_position
 				direction.y = 0.0 #si joueur saute comme enemy n'a pas de gravité enemy risque de volé
 				direction = direction.normalized()
+				if global_position.distance_to(player.global_position) <= attack_range:
+					direction = Vector3.ZERO
 			else:
 				temps_recherche = 3.0
 				etat = "recherche"
@@ -91,7 +97,7 @@ func _physics_process(delta: float) -> void:
 					etat = "retour"
 			
 		#si player n'est plus dans la zone ennemi retour pos_initial
-		if etat == "poursuite" and !zone.overlaps_body(player):
+		if etat == "poursuite" and !zone.overlaps_body(player) and !a_portee:
 			etat = "retour"
 		if etat == "retour":
 			direction = pos_initial - global_position
@@ -172,6 +178,12 @@ func hit(degats):
 		animated_sprite_3d.play("death")
 		$CollisionShape3D.disabled = true
 		mort.emit()
-	
+		
+	elif mode_jeu == "campagne" and etat != "poursuite":
+		derniere_pos = player.global_position
+		derniere_pos.y = 0
+		temps_recherche = 3.0
+		etat = "recherche"
+		
 func _on_hit_flash_timer_timeout():
 		animated_sprite_3d.modulate = Color.WHITE

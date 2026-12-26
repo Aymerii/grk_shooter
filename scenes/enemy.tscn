@@ -47,7 +47,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_78kod")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_dos",
 "speed": 5.0
 }, {
@@ -69,7 +69,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_x6q4o")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_profil",
 "speed": 5.0
 }, {
@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_7v6cf")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_profil2",
 "speed": 5.0
 }, {
@@ -215,7 +215,7 @@ pixel_size = 0.028
 billboard = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"walk_face"
+animation = &"idle_profil"
 autoplay = "walk_face"
 
 [node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=1192609013]

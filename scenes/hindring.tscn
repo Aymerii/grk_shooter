@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://cnhw1d2jate20"]
+
+[ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="1_qokfr"]
+[ext_resource type="Texture2D" uid="uid://b5gdbt4ikh0fc" path="res://assets/monsters/hindring/dos/hindring_attack1.png" id="2_1fym8"]
+[ext_resource type="Texture2D" uid="uid://8b4hcnvyrvev" path="res://assets/monsters/hindring/dos/hindring_attack2.png" id="3_6t36e"]
+[ext_resource type="Texture2D" uid="uid://hq78to7p0osh" path="res://assets/monsters/hindring/dos/hindring_attack3.png" id="4_bi3yg"]
+[ext_resource type="Texture2D" uid="uid://d11pknr7km387" path="res://assets/monsters/hindring/face/hindring_attack1.png" id="5_08nps"]
+[ext_resource type="Texture2D" uid="uid://b8h2ev1bgaeow" path="res://assets/monsters/hindring/face/hindring_attack2.png" id="6_7xam8"]
+[ext_resource type="Texture2D" uid="uid://plr6scih6i3m" path="res://assets/monsters/hindring/face/hindring_attack3.png" id="7_mi0l2"]
+[ext_resource type="Texture2D" uid="uid://tpxk0hiplp8l" path="res://assets/monsters/hindring/profil/hindring_attack1.png" id="8_ykdjb"]
+[ext_resource type="Texture2D" uid="uid://cyqnty8f1xtlq" path="res://assets/monsters/hindring/profil/hindring_attack2.png" id="9_v6iwn"]
+[ext_resource type="Texture2D" uid="uid://qf04153tr8q0" path="res://assets/monsters/hindring/profil/hindring_attack3.png" id="10_41hx7"]
+[ext_resource type="Texture2D" uid="uid://bb8legriyhl0u" path="res://assets/monsters/hindring/profil_2/hindring_attack1.png" id="11_snd0b"]
+[ext_resource type="Texture2D" uid="uid://ddw68fe83pmqh" path="res://assets/monsters/hindring/profil_2/hindring_attack2.png" id="12_y4367"]
+[ext_resource type="Texture2D" uid="uid://dd2qf61473m7y" path="res://assets/monsters/hindring/profil_2/hindring_attack3.png" id="13_114bk"]
+[ext_resource type="Texture2D" uid="uid://daetfac8cbqng" path="res://assets/monsters/hindring/death/hindring_death1.png" id="14_3kuav"]
+[ext_resource type="Texture2D" uid="uid://7517tpco5ya" path="res://assets/monsters/hindring/death/hindring_death2.png" id="15_tr8rb"]
+[ext_resource type="Texture2D" uid="uid://bo8h7jjtrlfb7" path="res://assets/monsters/hindring/death/hindring_death3.png" id="16_r0xv2"]
+[ext_resource type="Texture2D" uid="uid://ofjl3773khnw" path="res://assets/monsters/hindring/death/hindring_death4.png" id="17_00vi0"]
+[ext_resource type="Texture2D" uid="uid://cwqjxs3r18qga" path="res://assets/monsters/hindring/death/hindring_death5.png" id="18_qqbrs"]
+[ext_resource type="Texture2D" uid="uid://bqk02slqhyn3d" path="res://assets/monsters/hindring/death/hindring_death6.png" id="19_lghn5"]
+[ext_resource type="Texture2D" uid="uid://coijqvp4jd1jk" path="res://assets/monsters/hindring/dos/hindring_pain1.png" id="20_ge60q"]
+[ext_resource type="Texture2D" uid="uid://tewlrclla6cp" path="res://assets/monsters/hindring/face/hindring_pain1.png" id="21_iij74"]
+[ext_resource type="Texture2D" uid="uid://ohp8ibgaglyq" path="res://assets/monsters/hindring/profil/hindring_pain1.png" id="22_22b0m"]
+[ext_resource type="Texture2D" uid="uid://bsk6f7e7g6ed2" path="res://assets/monsters/hindring/profil_2/hindring_pain1.png" id="23_fw4vd"]
+[ext_resource type="Texture2D" uid="uid://c36hsijjyeaj1" path="res://assets/monsters/hindring/dos/hindring_walk1.png" id="24_3sb1j"]
+[ext_resource type="Texture2D" uid="uid://bchhej3qf0yle" path="res://assets/monsters/hindring/dos/hindring_walk2.png" id="25_r4inq"]
+[ext_resource type="Texture2D" uid="uid://bjulvdtyixtws" path="res://assets/monsters/hindring/dos/hindring_walk3.png" id="26_4lmvp"]
+[ext_resource type="Texture2D" uid="uid://cc8tb8oonymot" path="res://assets/monsters/hindring/dos/hindring_walk4.png" id="27_hi8em"]
+[ext_resource type="Texture2D" uid="uid://l6bu7ctxt7hh" path="res://assets/monsters/hindring/face/hindring_walk1.png" id="28_8ottc"]
+[ext_resource type="Texture2D" uid="uid://3dqj5o82d83k" path="res://assets/monsters/hindring/face/hindring_walk2.png" id="29_bj6ra"]
+[ext_resource type="Texture2D" uid="uid://dpvknyllref0s" path="res://assets/monsters/hindring/face/hindring_walk3.png" id="30_4t1cm"]
+[ext_resource type="Texture2D" uid="uid://cvo7cbm25kdl" path="res://assets/monsters/hindring/face/hindring_walk4.png" id="31_ak32q"]
+[ext_resource type="Texture2D" uid="uid://c8i3i07hewcs8" path="res://assets/monsters/hindring/profil/hindring_walk1.png" id="32_kns8s"]
+[ext_resource type="Texture2D" uid="uid://gpfafoh7m1yt" path="res://assets/monsters/hindring/profil/hindring_walk2.png" id="33_ryf7t"]
+[ext_resource type="Texture2D" uid="uid://bkxva56pa4ojr" path="res://assets/monsters/hindring/profil/hindring_walk3.png" id="34_cxm2q"]
+[ext_resource type="Texture2D" uid="uid://bxk6ulq5uu1kh" path="res://assets/monsters/hindring/profil/hindring_walk4.png" id="35_bewl2"]
+[ext_resource type="Texture2D" uid="uid://ck617f77d8qdr" path="res://assets/monsters/hindring/profil_2/hindring_walk1.png" id="36_ko20h"]
+[ext_resource type="Texture2D" uid="uid://sl14yd7r1xcf" path="res://assets/monsters/hindring/profil_2/hindring_walk2.png" id="37_7xyg1"]
+[ext_resource type="Texture2D" uid="uid://3onfjprr2wjx" path="res://assets/monsters/hindring/profil_2/hindring_walk3.png" id="38_2wdv6"]
+[ext_resource type="Texture2D" uid="uid://drds5ncet1e81" path="res://assets/monsters/hindring/profil_2/hindring_walk4.png" id="39_18pkd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsnud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1fym8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6t36e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bi3yg")
+}],
+"loop": 0,
+"name": &"attack_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_08nps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7xam8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mi0l2")
+}],
+"loop": 0,
+"name": &"attack_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ykdjb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v6iwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_41hx7")
+}],
+"loop": 0,
+"name": &"attack_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_snd0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_y4367")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_114bk")
+}],
+"loop": 0,
+"name": &"attack_profil2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3kuav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tr8rb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_r0xv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_00vi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_qqbrs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_lghn5")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_ge60q")
+}],
+"loop": 1,
+"name": &"idle_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_iij74")
+}],
+"loop": 1,
+"name": &"idle_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_22b0m")
+}],
+"loop": 1,
+"name": &"idle_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_fw4vd")
+}],
+"loop": 1,
+"name": &"idle_profil2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_3sb1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_r4inq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_4lmvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_hi8em")
+}],
+"loop": 1,
+"name": &"walk_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_8ottc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_bj6ra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_4t1cm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_ak32q")
+}],
+"loop": 1,
+"name": &"walk_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_kns8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_ryf7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_cxm2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_bewl2")
+}],
+"loop": 1,
+"name": &"walk_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_ko20h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_7xyg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_2wdv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_18pkd")
+}],
+"loop": 1,
+"name": &"walk_profil_2",
+"speed": 5.0
+}]
+
+[node name="Enemy" unique_id=1361488579 instance=ExtResource("1_qokfr")]
+hp = 100
+vitesse_patrouille = 1.5
+
+[node name="AnimatedSprite3D" parent="." index="1" unique_id=1923380524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019, 0.81, 0)
+pixel_size = 0.021
+sprite_frames = SubResource("SpriteFrames_xsnud")
+animation = &"death"
+autoplay = ""
+frame = 5
+frame_progress = 1.0
+
+[node name="HUD_InGame" type="CanvasLayer" parent="AnimatedSprite3D" index="0" unique_id=1907055136]
+
+[node name="HpLabel" type="Label" parent="AnimatedSprite3D/HUD_InGame" index="0" unique_id=1746824382]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="ShieldLabel" type="Label" parent="AnimatedSprite3D/HUD_InGame" index="1" unique_id=125246044]
+offset_top = 33.0
+offset_right = 40.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.047459096, 0.19005978, 0.9999998, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="DegatLabel" type="Label" parent="AnimatedSprite3D/HUD_InGame" index="2" unique_id=436264974]
+offset_top = 65.0
+offset_right = 85.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Nbr_enemyLabel" type="Label" parent="AnimatedSprite3D/HUD_InGame" index="3" unique_id=1834173942]
+offset_left = 525.0
+offset_top = 1.0
+offset_right = 565.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1.5161187e-06, 0.6480731, 0.16167644, 1)
+theme_override_font_sizes/font_size = 20
