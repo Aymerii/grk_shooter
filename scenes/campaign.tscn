@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b53i7e7xkr4gn" path="res://assets/environment/floor_wood_planks.png" id="2_giq8n"]
 [ext_resource type="PackedScene" uid="uid://cnhw1d2jate20" path="res://scenes/hindring.tscn" id="4_8c0w4"]
 [ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="4_22kpy"]
+[ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="4_shohx"]
 [ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="5_4qwaf"]
 
 [sub_resource type="Environment" id="Environment_riqys"]
@@ -381,8 +382,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 26)
 
 [node name="Enemy" type="Node3D" parent="." unique_id=715043901]
 
-[node name="Enemy" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("4_8c0w4")]
-attack_range = 2.0
+[node name="Outleader" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("4_shohx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.99183)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Salle3/Zone2")
+
+[node name="Enemy" parent="Enemy" unique_id=693876096 node_paths=PackedStringArray("zone") instance=ExtResource("4_8c0w4")]
 mode_jeu = "campagne"
 zone = NodePath("../../Environment/Salle2/Zone1")
 

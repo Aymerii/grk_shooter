@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://hsju36vfpus7"]
+
+[ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="1_c552w"]
+[ext_resource type="Texture2D" uid="uid://bbtjfxo4twinv" path="res://assets/monsters/outleader/dos/outleader_attack1.png" id="2_dd6h5"]
+[ext_resource type="Texture2D" uid="uid://b7650e0ou1ks2" path="res://assets/monsters/outleader/dos/outleader_attack2.png" id="3_qgn0r"]
+[ext_resource type="Texture2D" uid="uid://dn3c2pevv6omw" path="res://assets/monsters/outleader/face/outleader_attack1.png" id="4_o7f85"]
+[ext_resource type="Texture2D" uid="uid://dcwq5blh37j5w" path="res://assets/monsters/outleader/face/outleader_attack2.png" id="5_31rpj"]
+[ext_resource type="Texture2D" uid="uid://lx1xnro6uqa6" path="res://assets/monsters/outleader/profil/outleader_attack1.png" id="6_bl1as"]
+[ext_resource type="Texture2D" uid="uid://ctt6civ8ytkfx" path="res://assets/monsters/outleader/profil/outleader_attack2.png" id="7_filb4"]
+[ext_resource type="Texture2D" uid="uid://bvsmc6jdlidvl" path="res://assets/monsters/outleader/profil2/outleader_attack1.png" id="8_qa8q2"]
+[ext_resource type="Texture2D" uid="uid://b78wcknb27nev" path="res://assets/monsters/outleader/profil2/outleader_attack2.png" id="9_ujj80"]
+[ext_resource type="Texture2D" uid="uid://cpkmgq5haleqw" path="res://assets/monsters/outleader/death/outleader_death1.png" id="10_fqq2u"]
+[ext_resource type="Texture2D" uid="uid://driocx7nn50rt" path="res://assets/monsters/outleader/death/outleader_death2.png" id="11_6gu0p"]
+[ext_resource type="Texture2D" uid="uid://bm8kwjp1a4dr6" path="res://assets/monsters/outleader/death/outleader_death3.png" id="12_8phd1"]
+[ext_resource type="Texture2D" uid="uid://ddxflc8yrx8ej" path="res://assets/monsters/outleader/death/outleader_death4.png" id="13_guf7m"]
+[ext_resource type="Texture2D" uid="uid://dqjaw7lflyy7c" path="res://assets/monsters/outleader/death/outleader_death5.png" id="14_kk5hp"]
+[ext_resource type="Texture2D" uid="uid://bba6wkxdfjovg" path="res://assets/monsters/outleader/death/outleader_death6.png" id="15_k85ev"]
+[ext_resource type="Texture2D" uid="uid://6uv3x0vagdqy" path="res://assets/monsters/outleader/dos/outleader_special4.png" id="16_kh1ss"]
+[ext_resource type="Texture2D" uid="uid://bqcevmfuw2eup" path="res://assets/monsters/outleader/face/outleader_special4.png" id="17_u0xjh"]
+[ext_resource type="Texture2D" uid="uid://udsa6uf8bg0r" path="res://assets/monsters/outleader/profil/outleader_special4.png" id="18_3xn8a"]
+[ext_resource type="Texture2D" uid="uid://b2syfw8wbv2q" path="res://assets/monsters/outleader/profil2/outleader_special4.png" id="19_0ndjb"]
+[ext_resource type="Texture2D" uid="uid://drqtnlplq5uxv" path="res://assets/monsters/outleader/dos/outleader_walk1.png" id="20_hfxfu"]
+[ext_resource type="Texture2D" uid="uid://kxbigdjbm4ox" path="res://assets/monsters/outleader/dos/outleader_walk2.png" id="21_tnvi1"]
+[ext_resource type="Texture2D" uid="uid://duobes4xb131f" path="res://assets/monsters/outleader/dos/outleader_walk3.png" id="22_kakxn"]
+[ext_resource type="Texture2D" uid="uid://gjmusuqvnpcs" path="res://assets/monsters/outleader/dos/outleader_walk4.png" id="23_or7rw"]
+[ext_resource type="Texture2D" uid="uid://w1evqagfgjx2" path="res://assets/monsters/outleader/profil/outleader_walk1.png" id="24_i5j5x"]
+[ext_resource type="Texture2D" uid="uid://bfooc0ml57lbm" path="res://assets/monsters/outleader/profil/outleader_walk2.png" id="25_67n3o"]
+[ext_resource type="Texture2D" uid="uid://i80ukx3mbns" path="res://assets/monsters/outleader/profil/outleader_walk3.png" id="26_hxpad"]
+[ext_resource type="Texture2D" uid="uid://tjmh5srrk141" path="res://assets/monsters/outleader/profil/outleader_walk4.png" id="27_1f03m"]
+[ext_resource type="Texture2D" uid="uid://dnmefn5cu84y4" path="res://assets/monsters/outleader/profil2/outleader_walk1.png" id="28_7y2me"]
+[ext_resource type="Texture2D" uid="uid://6adpunc6fv67" path="res://assets/monsters/outleader/profil2/outleader_walk2.png" id="29_v1j84"]
+[ext_resource type="Texture2D" uid="uid://c7cjk7a1bld3" path="res://assets/monsters/outleader/profil2/outleader_walk3.png" id="30_mdpv6"]
+[ext_resource type="Texture2D" uid="uid://cm6og637ei8f5" path="res://assets/monsters/outleader/profil2/outleader_walk4.png" id="31_kxh6g"]
+[ext_resource type="Texture2D" uid="uid://dsllbcjrjyymi" path="res://assets/monsters/outleader/face/outleader_walk1.png" id="32_k8lx4"]
+[ext_resource type="Texture2D" uid="uid://w1bl8arbyiyu" path="res://assets/monsters/outleader/face/outleader_walk2.png" id="33_hmnyn"]
+[ext_resource type="Texture2D" uid="uid://ftw6mts20q77" path="res://assets/monsters/outleader/face/outleader_walk3.png" id="34_l3vhl"]
+[ext_resource type="Texture2D" uid="uid://sbyewwr7aj6g" path="res://assets/monsters/outleader/face/outleader_walk4.png" id="35_u8rys"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slvu4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dd6h5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qgn0r")
+}],
+"loop": 0,
+"name": &"attack_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_o7f85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_31rpj")
+}],
+"loop": 0,
+"name": &"attack_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bl1as")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_filb4")
+}],
+"loop": 0,
+"name": &"attack_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qa8q2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ujj80")
+}],
+"loop": 0,
+"name": &"attack_profil2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_fqq2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_6gu0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8phd1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_guf7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kk5hp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_k85ev")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_kh1ss")
+}],
+"loop": 1,
+"name": &"idle_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_u0xjh")
+}],
+"loop": 1,
+"name": &"idle_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_3xn8a")
+}],
+"loop": 1,
+"name": &"idle_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_0ndjb")
+}],
+"loop": 1,
+"name": &"idle_profil2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_hfxfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tnvi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_kakxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_or7rw")
+}],
+"loop": 1,
+"name": &"walk_dos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_i5j5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_67n3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_hxpad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_1f03m")
+}],
+"loop": 1,
+"name": &"walk_profil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_7y2me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_v1j84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_mdpv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_kxh6g")
+}],
+"loop": 1,
+"name": &"walk_profil2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_k8lx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_hmnyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_l3vhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_u8rys")
+}],
+"loop": 1,
+"name": &"wallk_face",
+"speed": 5.0
+}]
+
+[node name="Outleader" unique_id=1361488579 instance=ExtResource("1_c552w")]
+shield = 50
+vitesse_poursuite = 3.5
+attack_range = 8.0
+damage = 15
+
+[node name="AnimatedSprite3D" parent="." index="1" unique_id=1923380524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019, 1, 0)
+pixel_size = 0.024
+sprite_frames = SubResource("SpriteFrames_slvu4")
+animation = &"wallk_face"
+autoplay = ""

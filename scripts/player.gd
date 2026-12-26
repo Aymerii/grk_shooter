@@ -14,6 +14,7 @@ var vitesse_marche = 5.0
 var gravity = 14.0
 
 var damage = 25
+var portee = 15.0
 
 var max_ammo = 7
 var current_ammo = 7
@@ -54,6 +55,11 @@ func _process(delta):
 	
 	if mode == "reloading":
 		ammoLabel.text = "Reloading .."
+		
+	$CanvasLayer/PorteeLabel.visible = false
+	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
+		if global_position.distance_to(ray_cast_3d.get_collision_point()) > portee:
+			$CanvasLayer/PorteeLabel.visible = true
 		
 func _physics_process(delta):
 	if dead:
@@ -104,7 +110,7 @@ func shoot():
 	
 	if ray_cast_3d.is_colliding(): #si le raycast entre en collision avec objet 
 		var target = ray_cast_3d.get_collider()  #on recupere l'objet 
-		if target.is_in_group("enemy"): #si il fait partie du grp enemy
+		if target.is_in_group("enemy") and global_position.distance_to(ray_cast_3d.get_collision_point()) <= portee: #si il fait partie du grp enemy
 			target.hit(damage)   #on lui fait des degats
 			
 	if current_ammo == 0:
