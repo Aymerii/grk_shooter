@@ -15,6 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://dlisfg6rqh8hq" path="res://assets/weapons/Shotgun/SHOTGUN_0004.png" id="12_fulsm"]
 [ext_resource type="Texture2D" uid="uid://bml11rdqflww6" path="res://assets/weapons/Shotgun/SHOTGUN_0005.png" id="13_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://coprehlmqkfpn" path="res://assets/weapons/Shotgun/SHOTGUN_0006.png" id="14_60mlk"]
+[ext_resource type="Texture2D" uid="uid://cdq3qh8ai1daw" path="res://assets/hud/coeur.png" id="15_qfm1y"]
+[ext_resource type="FontFile" uid="uid://c32mh7154gddd" path="res://assets/hud/PressStart2P-Regular.ttf" id="16_fulsm"]
+[ext_resource type="Texture2D" uid="uid://cg6xa4wnecjhv" path="res://assets/hud/bouclier.png" id="17_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://bva4moj5c2xgi" path="res://assets/hud/balles.png" id="17_fulsm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -85,6 +89,14 @@ animations = [{
 "name": &"shotgun_shoot",
 "speed": 8.0
 }]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5458b"]
+bg_color = Color(0.05882353, 0.05882353, 0.07058824, 0.7254902)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=1422797493 groups=["player"]]
 process_mode = 1
@@ -162,16 +174,6 @@ sprite_frames = SubResource("SpriteFrames_ur7pv")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="AmmoLabel" type="Label" parent="CanvasLayer/GunBase" unique_id=1319061263]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -0.5
-offset_right = 0.5
-offset_bottom = 23.0
-grow_horizontal = 2
-
 [node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=1986824611]
 anchors_preset = 8
 anchor_left = 0.5
@@ -244,6 +246,138 @@ offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Restart"
+
+[node name="BlocPV" type="Panel" parent="CanvasLayer" unique_id=975442501]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -92.0
+offset_right = 188.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5458b")
+
+[node name="Icone" type="TextureRect" parent="CanvasLayer/BlocPV" unique_id=1979049169]
+self_modulate = Color(0.92156863, 0.23529412, 0.19607843, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 58.0
+offset_bottom = 60.0
+texture = ExtResource("15_qfm1y")
+expand_mode = 1
+
+[node name="Valeur" type="Label" parent="CanvasLayer/BlocPV" unique_id=729188176]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 14.0
+offset_right = 128.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 28
+text = "50"
+
+[node name="Titre" type="Label" parent="CanvasLayer/BlocPV" unique_id=231223702]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 10
+text = "PV"
+
+[node name="BlocShield" type="Panel" parent="CanvasLayer" unique_id=875812997]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -92.0
+offset_right = 370.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5458b")
+
+[node name="Icone" type="TextureRect" parent="CanvasLayer/BlocShield" unique_id=807377827]
+self_modulate = Color(0.3137255, 0.6666667, 1, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 58.0
+offset_bottom = 60.0
+texture = ExtResource("17_4r5pv")
+expand_mode = 1
+
+[node name="Valeur" type="Label" parent="CanvasLayer/BlocShield" unique_id=401243330]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 14.0
+offset_right = 128.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.3137255, 0.6666667, 1, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 28
+text = "15"
+
+[node name="Titre" type="Label" parent="CanvasLayer/BlocShield" unique_id=1371525826]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 10
+text = "SHIELD"
+
+[node name="BlocBalles" type="Panel" parent="CanvasLayer" unique_id=585005430]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -188.0
+offset_top = -92.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5458b")
+
+[node name="Icone" type="TextureRect" parent="CanvasLayer/BlocBalles" unique_id=863145995]
+self_modulate = Color(1, 0.8039216, 0.27450982, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 58.0
+offset_bottom = 60.0
+texture = ExtResource("17_fulsm")
+expand_mode = 1
+
+[node name="Valeur" type="Label" parent="CanvasLayer/BlocBalles" unique_id=1886962346]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 14.0
+offset_right = 128.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.8039216, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 28
+text = "50"
+
+[node name="Titre" type="Label" parent="CanvasLayer/BlocBalles" unique_id=1914000602]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 10
+text = "BALLES"
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=68152965]
 stream = ExtResource("3_qhqgy")

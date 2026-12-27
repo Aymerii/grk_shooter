@@ -3,7 +3,6 @@ extends CharacterBody3D
 @onready var animated_sprite_2d: AnimatedSprite2D = $CanvasLayer/GunBase/AnimatedSprite2D
 @onready var ray_cast_3d: RayCast3D = $Camera3D/RayCast3D
 @onready var shoot_sound: AudioStreamPlayer = $ShootSound
-@onready var ammoLabel: Label = $CanvasLayer/GunBase/AmmoLabel
 
 #PARAMETRE PERSO
 var hp = 50
@@ -53,9 +52,10 @@ func _process(delta):
 	if Input.is_action_just_pressed("arme_2"):
 		changer_arme("shotgun")
 	
-	ammoLabel.text = str(arme["ammo"])
+	$CanvasLayer/BlocBalles/Valeur.text = str(arme["ammo"])
 	$CanvasLayer/MunLabel.visible = arme["ammo"] <= 0
-		
+	$CanvasLayer/BlocPV/Valeur.text = str(hp)
+	$CanvasLayer/BlocShield/Valeur.text = str(shield)
 	$CanvasLayer/PorteeLabel.visible = false
 	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
 		if global_position.distance_to(ray_cast_3d.get_collision_point()) > arme["portee"]:
