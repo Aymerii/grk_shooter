@@ -27,7 +27,7 @@ uv1_triplanar = true
 size = Vector3(7, 3, 5.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bhunq"]
-size = Vector3(10, 3, 33)
+size = Vector3(10, 3, 44)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_riqys"]
 size = Vector3(55, 3, 10)

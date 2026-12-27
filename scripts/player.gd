@@ -54,6 +54,7 @@ func _process(delta):
 		changer_arme("shotgun")
 	
 	ammoLabel.text = str(arme["ammo"])
+	$CanvasLayer/MunLabel.visible = arme["ammo"] <= 0
 		
 	$CanvasLayer/PorteeLabel.visible = false
 	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
