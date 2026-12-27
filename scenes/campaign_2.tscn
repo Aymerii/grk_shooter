@@ -257,18 +257,22 @@ zone = NodePath("../../Environment/Quai")
 
 [node name="Hindring" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("5_g7i5k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Hall")
 
 [node name="Hindring2" parent="Enemy" unique_id=992170330 node_paths=PackedStringArray("zone") instance=ExtResource("5_g7i5k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -3)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Hall")
 
 [node name="Outleader" parent="Enemy" unique_id=801848207 node_paths=PackedStringArray("zone") instance=ExtResource("4_shmr6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Couloir")
 
 [node name="Outleader2" parent="Enemy" unique_id=340859004 node_paths=PackedStringArray("zone") instance=ExtResource("4_shmr6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Quai")
 
 [node name="HUD_FinNiveau" type="CanvasLayer" parent="." unique_id=973548870]

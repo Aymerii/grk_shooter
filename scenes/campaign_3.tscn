@@ -246,7 +246,7 @@ image = ExtResource("6_kt2ea")
 
 [node name="Mun_gun2" parent="Environment/Objets" unique_id=1934128146 instance=ExtResource("3_o1o4k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -9)
-type = "special"
+type = "mun_gun"
 quantite = 20
 image = ExtResource("6_kt2ea")
 
@@ -316,7 +316,7 @@ zone = NodePath("../../Environment/Zone_SE")
 [node name="Rat4" parent="Enemy" unique_id=2044139982 node_paths=PackedStringArray("zone") instance=ExtResource("10_oimit")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -16)
 mode_jeu = "campagne"
-zone = NodePath("../../Environment/Zone_Nord")
+zone = NodePath("../../Environment/Zone_NO")
 
 [node name="Rat5" parent="Enemy" unique_id=126128581 node_paths=PackedStringArray("zone") instance=ExtResource("10_oimit")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -7)
@@ -330,26 +330,32 @@ zone = NodePath("../../Environment/Zone_Nord")
 
 [node name="Hindring" parent="Enemy" unique_id=1156167586 node_paths=PackedStringArray("zone") instance=ExtResource("11_cjigr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 15)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_SE")
 
 [node name="Hindring2" parent="Enemy" unique_id=992170330 node_paths=PackedStringArray("zone") instance=ExtResource("11_cjigr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -15)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_NO")
 
 [node name="Hindring3" parent="Enemy" unique_id=781250004 node_paths=PackedStringArray("zone") instance=ExtResource("11_cjigr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 2)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_Cour")
 
 [node name="Outleader" parent="Enemy" unique_id=801848207 node_paths=PackedStringArray("zone") instance=ExtResource("12_f6osg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, -17)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_NE")
 
 [node name="Outleader2" parent="Enemy" unique_id=340859004 node_paths=PackedStringArray("zone") instance=ExtResource("12_f6osg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -22)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_Nord")
 
 [node name="Outleader3" parent="Enemy" unique_id=1389551594 node_paths=PackedStringArray("zone") instance=ExtResource("12_f6osg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -3)
+mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zone_Cour")
 
 [node name="HUD_FinNiveau" type="CanvasLayer" parent="." unique_id=973548870]
