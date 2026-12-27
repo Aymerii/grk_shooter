@@ -4,13 +4,26 @@ extends Node3D
 
 @export var niveau_suivant = "res://scenes/main_menu.tscn"
 
+#var remis à zero à chaque lvl
 var nb_total = 0  
 var nb_tues = 0  
 var objets_total = 0
 var objets_pris = 0
 
+#var pour score final
+static var total_tues = 0
+static var total_ennemis = 0
+static var total_pris = 0
+static var total_objets = 0
 
 func _ready() -> void:
+	#raz quand on relance une partie lvl 1
+	if name == "Campaign":
+		total_tues = 0
+		total_ennemis = 0
+		total_pris = 0
+		total_objets = 0
+	
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
 	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
 	
@@ -49,6 +62,13 @@ func _on_fin_niveau_body_entered(body: Node3D) -> void:
 		var pourcent = nb_tues * 100 / nb_total
 		$HUD_FinNiveau/VBoxContainer/EnnemisLabel.text = "Ennemis : " + str(nb_tues) + " / " + str(nb_total) + "  " + str(pourcent) + " %"
 		$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text = "Objets : " + str(objets_pris) + " / " + str(objets_total)
+		total_tues += nb_tues
+		total_ennemis += nb_total
+		total_pris += objets_pris
+		total_objets += objets_total
+		if niveau_suivant == "res://scenes/main_menu.tscn":
+			$HUD_FinNiveau/VBoxContainer/TitreLabel.text = "CAMPAGNE TERMINÉE"
+			$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text += "\n\nTOTAL\nEnnemis : " + str(total_tues) + " / " + str(total_ennemis) + "\nObjets : " + str(total_pris) + " / " + str(total_objets)
 		$HUD_FinNiveau.visible = true
 
 func _on_bouton_suivant_pressed() -> void:

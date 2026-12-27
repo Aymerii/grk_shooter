@@ -36,6 +36,7 @@ size = Vector3(7, 3, 5.5)
 
 [node name="Campaign_3" type="Node3D" unique_id=625404989]
 script = ExtResource("1_86b0f")
+niveau_suivant = "res://scenes/campaign_4.tscn"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=832344726]
 environment = SubResource("Environment_riqys")
