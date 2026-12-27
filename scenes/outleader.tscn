@@ -209,7 +209,6 @@ animations = [{
 [node name="Outleader" unique_id=1361488579 instance=ExtResource("1_c552w")]
 shield = 50
 vitesse_poursuite = 3.5
-attack_range = 8.0
 damage = 15
 
 [node name="AnimatedSprite3D" parent="." index="1" unique_id=1923380524]

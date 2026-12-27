@@ -6,9 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="4_22kpy"]
 [ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="4_shohx"]
 [ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="5_4qwaf"]
-[ext_resource type="PackedScene" uid="uid://x2yi7gnoli48" path="res://scenes/objet.tscn" id="7_22kpy"]
-[ext_resource type="Texture2D" uid="uid://bckawob4uehxl" path="res://assets/objets/cartouches_grand.png" id="8_4qwaf"]
-[ext_resource type="Texture2D" uid="uid://7cs3xg6c5n3l" path="res://assets/objets/boule_violette.png" id="9_4qwaf"]
 
 [sub_resource type="Environment" id="Environment_riqys"]
 background_mode = 1
@@ -36,6 +33,7 @@ size = Vector3(11, 3, 15)
 
 [node name="Campaign" type="Node3D" unique_id=625404989]
 script = ExtResource("1_8c0w4")
+niveau_suivant = "res://scenes/campaign_2.tscn"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=832344726]
 environment = SubResource("Environment_riqys")
@@ -545,18 +543,6 @@ offset_right = 565.0
 offset_bottom = 29.0
 theme_override_colors/font_color = Color(1.5161187e-06, 0.6480731, 0.16167644, 1)
 theme_override_font_sizes/font_size = 20
-
-[node name="Objet" parent="." unique_id=678426378 instance=ExtResource("7_22kpy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.328445)
-type = "mun_pompe"
-quantite = 5
-image = ExtResource("8_4qwaf")
-
-[node name="Objet2" parent="." unique_id=1226743644 instance=ExtResource("7_22kpy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5725765)
-type = "special"
-quantite = 1
-image = ExtResource("9_4qwaf")
 
 [connection signal="body_entered" from="Environment/Sortie/FinNiveau" to="." method="_on_fin_niveau_body_entered"]
 [connection signal="pressed" from="HUD_FinNiveau/VBoxContainer/BoutonSuivant" to="." method="_on_bouton_suivant_pressed"]

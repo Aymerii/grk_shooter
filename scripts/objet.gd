@@ -9,7 +9,6 @@ signal ramasse
 func _ready():
 	$Sprite3D.texture = image
 
-
 func _on_body_entered(body):
 	if !body.is_in_group("player"):
 		return

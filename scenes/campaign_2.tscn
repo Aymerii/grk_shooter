@@ -1,0 +1,395 @@
+[gd_scene format=3 uid="uid://bts3svmtha0aw"]
+
+[ext_resource type="Script" uid="uid://brkl67bvju1wq" path="res://scripts/campaign.gd" id="1_mm6cu"]
+[ext_resource type="Texture2D" uid="uid://b53i7e7xkr4gn" path="res://assets/environment/floor_wood_planks.png" id="2_2ut7t"]
+[ext_resource type="PackedScene" uid="uid://x2yi7gnoli48" path="res://scenes/objet.tscn" id="3_2ut7t"]
+[ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="3_k8nkr"]
+[ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="4_shmr6"]
+[ext_resource type="Texture2D" uid="uid://bckawob4uehxl" path="res://assets/objets/cartouches_grand.png" id="4_vcr1m"]
+[ext_resource type="PackedScene" uid="uid://cnhw1d2jate20" path="res://scenes/hindring.tscn" id="5_g7i5k"]
+[ext_resource type="Texture2D" uid="uid://7cs3xg6c5n3l" path="res://assets/objets/boule_violette.png" id="5_r1c8m"]
+[ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="6_j6ydg"]
+[ext_resource type="Texture2D" uid="uid://chliy0jltdxhl" path="res://assets/objets/cartouches_petit.png" id="6_mpq1r"]
+[ext_resource type="Texture2D" uid="uid://d3oqjas3w83ee" path="res://assets/objets/soin_grand.png" id="7_kela6"]
+[ext_resource type="Texture2D" uid="uid://45xmlo65rknx" path="res://assets/objets/bouclier_vert.png" id="8_qpk76"]
+
+[sub_resource type="Environment" id="Environment_riqys"]
+background_mode = 1
+background_color = Color(0.69135684, 0.6913568, 0.69135684, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bhunq"]
+size = Vector3(39, 3, 23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_riqys"]
+size = Vector3(39, 3, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6f8o3"]
+size = Vector3(39, 3, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8c0w4"]
+albedo_texture = ExtResource("2_2ut7t")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn0t7"]
+size = Vector3(7, 3, 5.5)
+
+[node name="Campaign_2" type="Node3D" unique_id=625404989]
+script = ExtResource("1_mm6cu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=832344726]
+environment = SubResource("Environment_riqys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=488679514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 224.15907, 0)
+
+[node name="Environment" type="Node3D" parent="." unique_id=1885929912]
+
+[node name="Hall" type="Area3D" parent="Environment" unique_id=1529906313]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Hall" unique_id=1357040862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6)
+shape = SubResource("BoxShape3D_bhunq")
+
+[node name="Couloir" type="Area3D" parent="Environment" unique_id=1528281069]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Couloir" unique_id=946006780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)
+shape = SubResource("BoxShape3D_riqys")
+
+[node name="Quai" type="Area3D" parent="Environment" unique_id=998613871]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Quai" unique_id=700079318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -24)
+shape = SubResource("BoxShape3D_6f8o3")
+
+[node name="Sol" type="CSGBox3D" parent="Environment" unique_id=19926116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_8c0w4")
+use_collision = true
+size = Vector3(80, 1, 80)
+
+[node name="Sortie" type="Node3D" parent="Environment" unique_id=1380910154]
+
+[node name="FinNiveau" type="Area3D" parent="Environment/Sortie" unique_id=2142902425]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Sortie/FinNiveau" unique_id=1398004522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -24)
+shape = SubResource("BoxShape3D_sn0t7")
+
+[node name="Murs" type="Node3D" parent="Environment" unique_id=1481932113]
+
+[node name="Sud" type="CSGBox3D" parent="Environment/Murs" unique_id=361199146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 30)
+use_collision = true
+size = Vector3(41, 3, 1)
+
+[node name="Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=1526394294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -30)
+use_collision = true
+size = Vector3(41, 3, 1)
+
+[node name="Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=2140419055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 60)
+
+[node name="Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1551661579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 60)
+
+[node name="Depart_Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=1533074001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 24)
+use_collision = true
+size = Vector3(1, 3, 12)
+
+[node name="Depart_Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1238035356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 24)
+use_collision = true
+size = Vector3(1, 3, 12)
+
+[node name="Hall_Sud1" type="CSGBox3D" parent="Environment/Murs" unique_id=1849548423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.5, 18)
+use_collision = true
+size = Vector3(4, 3, 1)
+
+[node name="Hall_Sud2" type="CSGBox3D" parent="Environment/Murs" unique_id=530245961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 18)
+use_collision = true
+size = Vector3(10, 3, 1)
+
+[node name="Hall_Sud3" type="CSGBox3D" parent="Environment/Murs" unique_id=1995517099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 18)
+use_collision = true
+size = Vector3(10, 3, 1)
+
+[node name="Hall_Sud4" type="CSGBox3D" parent="Environment/Murs" unique_id=1779437346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.5, 18)
+use_collision = true
+size = Vector3(4, 3, 1)
+
+[node name="Hall_Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=290939873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, -6)
+use_collision = true
+size = Vector3(6, 3, 1)
+
+[node name="Hall_Nord2" type="CSGBox3D" parent="Environment/Murs" unique_id=632567619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -6)
+use_collision = true
+size = Vector3(30, 3, 1)
+
+[node name="Quai_Sud1" type="CSGBox3D" parent="Environment/Murs" unique_id=1307432731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -18)
+use_collision = true
+size = Vector3(30, 3, 1)
+
+[node name="Quai_Sud2" type="CSGBox3D" parent="Environment/Murs" unique_id=1037482545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.5, -18)
+use_collision = true
+size = Vector3(6, 3, 1)
+
+[node name="Caisses" type="Node3D" parent="Environment" unique_id=166976905]
+
+[node name="Caisse1" type="CSGBox3D" parent="Environment/Caisses" unique_id=347650386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 10)
+use_collision = true
+size = Vector3(3, 3, 3)
+
+[node name="Caisse2" type="CSGBox3D" parent="Environment/Caisses" unique_id=36761867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 11)
+use_collision = true
+size = Vector3(3, 3, 3)
+
+[node name="Caisse3" type="CSGBox3D" parent="Environment/Caisses" unique_id=677063872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3)
+use_collision = true
+size = Vector3(4, 3, 4)
+
+[node name="Caisse4" type="CSGBox3D" parent="Environment/Caisses" unique_id=503936998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.5, 3)
+use_collision = true
+size = Vector3(3, 3, 3)
+
+[node name="Caisse5" type="CSGBox3D" parent="Environment/Caisses" unique_id=1318903303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.5, 2)
+use_collision = true
+size = Vector3(3, 3, 3)
+
+[node name="Objets" type="Node3D" parent="Environment" unique_id=1470747941]
+
+[node name="Mun_pompe" parent="Environment/Objets" unique_id=678426378 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
+type = "mun_pompe"
+quantite = 5
+image = ExtResource("4_vcr1m")
+
+[node name="Special" parent="Environment/Objets" unique_id=1934128146 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 27)
+type = "special"
+quantite = 1
+image = ExtResource("5_r1c8m")
+
+[node name="Special2" parent="Environment/Objets" unique_id=28523188 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -9)
+type = "special"
+quantite = 1
+image = ExtResource("5_r1c8m")
+
+[node name="Mun_gun" parent="Environment/Objets" unique_id=975371504 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 26)
+type = "mun_gun"
+quantite = 20
+image = ExtResource("6_mpq1r")
+
+[node name="Soin_grand" parent="Environment/Objets" unique_id=707529669 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 22)
+quantite = 25
+image = ExtResource("7_kela6")
+
+[node name="Soin_petit" parent="Environment/Objets" unique_id=1565367356 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+
+[node name="Shield" parent="Environment/Objets" unique_id=1268703638 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -12)
+type = "bouclier"
+quantite = 15
+image = ExtResource("8_qpk76")
+
+[node name="Soin_grand2" parent="Environment/Objets" unique_id=2008699788 instance=ExtResource("3_2ut7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -27)
+quantite = 25
+image = ExtResource("7_kela6")
+
+[node name="Player" parent="." unique_id=1422797493 instance=ExtResource("3_k8nkr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 26)
+
+[node name="Enemy" type="Node3D" parent="." unique_id=715043901]
+
+[node name="Rat1" parent="Enemy" unique_id=710025708 node_paths=PackedStringArray("zone") instance=ExtResource("6_j6ydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 8)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Hall")
+
+[node name="Rat2" parent="Enemy" unique_id=1304509858 node_paths=PackedStringArray("zone") instance=ExtResource("6_j6ydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 7)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Hall")
+
+[node name="Rat3" parent="Enemy" unique_id=403783104 node_paths=PackedStringArray("zone") instance=ExtResource("6_j6ydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Hall")
+
+[node name="Rat4" parent="Enemy" unique_id=2044139982 node_paths=PackedStringArray("zone") instance=ExtResource("6_j6ydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Couloir")
+
+[node name="Rat5" parent="Enemy" unique_id=126128581 node_paths=PackedStringArray("zone") instance=ExtResource("6_j6ydg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -26)
+mode_jeu = "campagne"
+zone = NodePath("../../Environment/Quai")
+
+[node name="Hindring" parent="Enemy" unique_id=1361488579 node_paths=PackedStringArray("zone") instance=ExtResource("5_g7i5k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+zone = NodePath("../../Environment/Hall")
+
+[node name="Hindring2" parent="Enemy" unique_id=992170330 node_paths=PackedStringArray("zone") instance=ExtResource("5_g7i5k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -3)
+zone = NodePath("../../Environment/Hall")
+
+[node name="Outleader" parent="Enemy" unique_id=801848207 node_paths=PackedStringArray("zone") instance=ExtResource("4_shmr6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+zone = NodePath("../../Environment/Couloir")
+
+[node name="Outleader2" parent="Enemy" unique_id=340859004 node_paths=PackedStringArray("zone") instance=ExtResource("4_shmr6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24)
+zone = NodePath("../../Environment/Quai")
+
+[node name="HUD_FinNiveau" type="CanvasLayer" parent="." unique_id=973548870]
+process_mode = 3
+visible = false
+
+[node name="Fond" type="ColorRect" parent="HUD_FinNiveau" unique_id=1145225747]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD_FinNiveau" unique_id=36384515]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -44.5
+offset_right = 20.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitreLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=1656611920]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NIVEAU TERMINÉ"
+
+[node name="EnnemisLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=1346798711]
+layout_mode = 2
+
+[node name="ObjetsLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=222229930]
+layout_mode = 2
+
+[node name="BoutonSuivant" type="Button" parent="HUD_FinNiveau/VBoxContainer" unique_id=57453999]
+layout_mode = 2
+text = "Niveau suivant"
+
+[node name="HUD_Pause" type="CanvasLayer" parent="." unique_id=970951476]
+process_mode = 3
+visible = false
+
+[node name="Fond" type="ColorRect" parent="HUD_Pause" unique_id=538294065]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD_Pause" unique_id=1089339113]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -46.5
+offset_right = 62.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitreLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=1074188667]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "PAUSE"
+
+[node name="SensiLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=1862971112]
+layout_mode = 2
+
+[node name="SensiSlider" type="HSlider" parent="HUD_Pause/VBoxContainer" unique_id=1124491000]
+layout_mode = 2
+max_value = 0.2
+step = 0.01
+value = 0.05
+
+[node name="BoutonReprendre" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=13708870]
+layout_mode = 2
+text = "Reprendre"
+
+[node name="BoutonMenu" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=905920445]
+layout_mode = 2
+text = "Menu principal"
+
+[node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=605071333]
+
+[node name="HpLabel" type="Label" parent="HUD_InGame" unique_id=1486345735]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="ShieldLabel" type="Label" parent="HUD_InGame" unique_id=548275671]
+offset_top = 33.0
+offset_right = 40.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.047459096, 0.19005978, 0.9999998, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="DegatLabel" type="Label" parent="HUD_InGame" unique_id=1610279724]
+offset_top = 65.0
+offset_right = 85.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Nbr_enemyLabel" type="Label" parent="HUD_InGame" unique_id=1283124558]
+offset_left = 525.0
+offset_top = 1.0
+offset_right = 565.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1.5161187e-06, 0.6480731, 0.16167644, 1)
+theme_override_font_sizes/font_size = 20
+
+[connection signal="body_entered" from="Environment/Sortie/FinNiveau" to="." method="_on_fin_niveau_body_entered"]
+[connection signal="pressed" from="HUD_FinNiveau/VBoxContainer/BoutonSuivant" to="." method="_on_bouton_suivant_pressed"]
+[connection signal="value_changed" from="HUD_Pause/VBoxContainer/SensiSlider" to="." method="_on_sensi_slider_value_changed"]
+[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonReprendre" to="." method="_on_bouton_reprendre_pressed"]
+[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonMenu" to="." method="_on_bouton_menu_pressed"]
