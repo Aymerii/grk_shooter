@@ -2,9 +2,13 @@ extends Node3D
 
 @onready var player : CharacterBody3D = get_tree().get_first_node_in_group("player")
 
+@export var niveau_suivant = "res://scenes/main_menu.tscn"
+
 var nb_total = 0  
 var nb_tues = 0  
-@export var niveau_suivant = "res://scenes/main_menu.tscn"
+var objets_total = 0
+var objets_pris = 0
+
 
 func _ready() -> void:
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
@@ -14,11 +18,16 @@ func _ready() -> void:
 	nb_total = ennemis.size()
 	for e in ennemis:
 		e.mort.connect(ennemi_mort)
+		
+	for o in get_tree().get_nodes_in_group("objet"):
+		if o.type == "special":
+			objets_total += 1
+			o.ramasse.connect(objet_ramasse)
 
 func _process(delta: float) -> void:
 	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)
 	$HUD_InGame/Nbr_enemyLabel.text = "Enemy : " + str(nb_tues)+ " / " + str(nb_total)
-	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.damage)
+	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.arme["damage"])
 	$HUD_InGame/ShieldLabel.text = "Shield : " + str(player.shield)
 	
 	if Input.is_action_just_pressed("exit"):
@@ -29,6 +38,9 @@ func _process(delta: float) -> void:
 func ennemi_mort():
 	nb_tues += 1
 	print(nb_tues, " / ", nb_total)
+	
+func objet_ramasse():
+	objets_pris += 1
 
 func _on_fin_niveau_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
@@ -36,7 +48,7 @@ func _on_fin_niveau_body_entered(body: Node3D) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		var pourcent = nb_tues * 100 / nb_total
 		$HUD_FinNiveau/VBoxContainer/EnnemisLabel.text = "Ennemis : " + str(nb_tues) + " / " + str(nb_total) + "  " + str(pourcent) + " %"
-		$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text = "Objets : -"
+		$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text = "Objets : " + str(objets_pris) + " / " + str(objets_total)
 		$HUD_FinNiveau.visible = true
 
 func _on_bouton_suivant_pressed() -> void:

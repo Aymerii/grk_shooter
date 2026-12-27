@@ -156,6 +156,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("32_k8lx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_hmnyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_l3vhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_u8rys")
+}],
+"loop": 1,
+"name": &"walk_face",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("24_i5j5x")
 }, {
 "duration": 1.0,
@@ -187,23 +204,6 @@ animations = [{
 "loop": 1,
 "name": &"walk_profil2",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("32_k8lx4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("33_hmnyn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("34_l3vhl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_u8rys")
-}],
-"loop": 1,
-"name": &"wallk_face",
-"speed": 5.0
 }]
 
 [node name="Outleader" unique_id=1361488579 instance=ExtResource("1_c552w")]
@@ -216,5 +216,5 @@ damage = 15
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019, 1, 0)
 pixel_size = 0.024
 sprite_frames = SubResource("SpriteFrames_slvu4")
-animation = &"wallk_face"
+animation = &"walk_face"
 autoplay = ""

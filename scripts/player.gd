@@ -13,14 +13,11 @@ var shield = 15
 var vitesse_marche = 5.0
 var gravity = 14.0
 
-var damage = 25
-var portee = 15.0
-
-var max_ammo = 7
-var current_ammo = 7
-
-#ETATS JOUEUR
-var mode = "fight"
+var armes = {
+	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50, "idle": "idle","shoot": "shoot"},
+	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10, "idle": "shotgun_idle","shoot": "shotgun_shoot"},
+}
+var arme = armes["glock"]
 
 #PARAMETRE CONFIG JEU
 static var MOUSE_SENS = 0.05
@@ -50,15 +47,17 @@ func _process(delta):
 	#SHOOT	
 	if Input.is_action_just_pressed("shoot"):
 		shoot()	
+		
+	if Input.is_action_just_pressed("arme_1"):
+		changer_arme("glock")
+	if Input.is_action_just_pressed("arme_2"):
+		changer_arme("shotgun")
 	
-	ammoLabel.text = str(current_ammo) + "/" + str(max_ammo) 
-	
-	if mode == "reloading":
-		ammoLabel.text = "Reloading .."
+	ammoLabel.text = str(arme["ammo"])
 		
 	$CanvasLayer/PorteeLabel.visible = false
 	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
-		if global_position.distance_to(ray_cast_3d.get_collision_point()) > portee:
+		if global_position.distance_to(ray_cast_3d.get_collision_point()) > arme["portee"]:
 			$CanvasLayer/PorteeLabel.visible = true
 		
 func _physics_process(delta):
@@ -88,10 +87,6 @@ func _physics_process(delta):
 	#GRAVITY
 	if not is_on_floor():
 		velocity.y -= gravity * delta
-	
-	#RELOAD GUN
-	if Input.is_action_just_pressed("reload") and current_ammo != max_ammo:
-		reload()
 		
 	move_and_slide()
 
@@ -99,27 +94,24 @@ func restart():
 	get_tree().reload_current_scene()
 	
 func shoot():
-	if !can_shoot:
+	if !can_shoot or arme["ammo"] <= 0:
 		return
 		
 	can_shoot = false
-	animated_sprite_2d.play("shoot")
+	animated_sprite_2d.play(arme["shoot"])
 	shoot_sound.play()
 	
-	current_ammo -= 1
+	arme["ammo"] -= 1
 	
 	if ray_cast_3d.is_colliding(): #si le raycast entre en collision avec objet 
 		var target = ray_cast_3d.get_collider()  #on recupere l'objet 
-		if target.is_in_group("enemy") and global_position.distance_to(ray_cast_3d.get_collision_point()) <= portee: #si il fait partie du grp enemy
-			target.hit(damage)   #on lui fait des degats
+		if target.is_in_group("enemy") and global_position.distance_to(ray_cast_3d.get_collision_point()) <= arme["portee"]:
+			target.hit(arme["damage"])   #on lui fait des degats
 			
-	if current_ammo == 0:
-		reload()
 		return
 
 func shoot_anim_done():
-	if mode != "reloading":
-		can_shoot = true
+	can_shoot = true
 	
 func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 	print("l'ennemis fait -" + str(enemy.damage))
@@ -137,13 +129,8 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 			$CanvasLayer/DeathScreen.show()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func reload():
-	if mode == "reloading":
+func changer_arme(nom):
+	if !can_shoot:
 		return
-		
-	mode = "reloading"	
-	can_shoot = false
-	await get_tree().create_timer(1.2).timeout #await temporaire pour recharge arme 
-	current_ammo = max_ammo
-	can_shoot = true
-	mode = "fight"
+	arme = armes[nom]
+	animated_sprite_2d.play(arme["idle"])

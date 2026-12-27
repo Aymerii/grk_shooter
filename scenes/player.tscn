@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://m2o6112gmhni" path="res://assets/weapons/Glock/GLOCK_0005.png" id="6_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://dblq3whw61ysg" path="res://assets/weapons/Glock/GLOCK_0006.png" id="7_jej6c"]
 [ext_resource type="Texture2D" uid="uid://b74v6q34scclr" path="res://assets/weapons/Glock/GLOCK_0007.png" id="8_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://blg8g51x1d0po" path="res://assets/weapons/Shotgun/SHOTGUN_0001.png" id="9_oprun"]
+[ext_resource type="Texture2D" uid="uid://v3tt4crkyfau" path="res://assets/weapons/Shotgun/SHOTGUN_0002.png" id="10_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://bs1j3poho2ivv" path="res://assets/weapons/Shotgun/SHOTGUN_0003.png" id="11_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://dlisfg6rqh8hq" path="res://assets/weapons/Shotgun/SHOTGUN_0004.png" id="12_fulsm"]
+[ext_resource type="Texture2D" uid="uid://bml11rdqflww6" path="res://assets/weapons/Shotgun/SHOTGUN_0005.png" id="13_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://coprehlmqkfpn" path="res://assets/weapons/Shotgun/SHOTGUN_0006.png" id="14_60mlk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -47,6 +53,37 @@ animations = [{
 "loop": 0,
 "name": &"shoot",
 "speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_oprun")
+}],
+"loop": 1,
+"name": &"shotgun_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_a8ls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qfm1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fulsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4r5pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_60mlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_oprun")
+}],
+"loop": 0,
+"name": &"shotgun_shoot",
+"speed": 8.0
 }]
 
 [node name="Player" type="CharacterBody3D" unique_id=1422797493 groups=["player"]]

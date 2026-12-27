@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://x2yi7gnoli48"]
+
+[ext_resource type="Script" uid="uid://bpsg5esw8tesf" path="res://scripts/objet.gd" id="1_3rsol"]
+[ext_resource type="Texture2D" uid="uid://epsh6wx05547" path="res://assets/objets/soin_petit.png" id="1_pom0b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3rsol"]
+
+[node name="Objet" type="Area3D" unique_id=678426378 groups=["objet"]]
+collision_mask = 2
+script = ExtResource("1_3rsol")
+image = ExtResource("1_pom0b")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=646747318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+pixel_size = 0.02
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_pom0b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1072909873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_3rsol")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

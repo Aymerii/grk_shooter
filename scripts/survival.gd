@@ -24,7 +24,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)
 	$HUD_InGame/Nbr_enemyLabel.text = "Enemy : " + str(nbr_enemy)
-	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.damage)
+	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.arme["damage"])
 	$HUD_InGame/ShieldLabel.text = "Shield : " + str(player.shield)
 	
 	if Input.is_action_just_pressed("exit"):
@@ -78,12 +78,12 @@ func _on_boost_1_pressed() -> void:
 	player.max_hp += 25
 	bonus_choisi.emit()
 func _on_boost_2_pressed() -> void:
-	player.damage += 15
+	player.arme["damage"] += 15
 	bonus_choisi.emit()
 func _on_boost_3_pressed() -> void:
-	player.max_ammo += 2
+	player.armes["shotgun"]["ammo"] += 5
+	player.armes["glock"]["ammo"] += 20
 	bonus_choisi.emit()
-	
 
 func _on_bouton_reprendre_pressed() -> void:
 	$HUD_Pause.visible = false
