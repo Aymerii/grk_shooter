@@ -258,26 +258,6 @@ text = "Augmenter les munitions"
 
 [node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=413096430]
 
-[node name="HpLabel" type="Label" parent="HUD_InGame" unique_id=1988044994]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-
-[node name="ShieldLabel" type="Label" parent="HUD_InGame" unique_id=1636783660]
-offset_top = 33.0
-offset_right = 40.0
-offset_bottom = 61.0
-theme_override_colors/font_color = Color(0.047459096, 0.19005978, 0.9999998, 1)
-theme_override_font_sizes/font_size = 20
-
-[node name="DegatLabel" type="Label" parent="HUD_InGame" unique_id=1818432576]
-offset_top = 65.0
-offset_right = 85.0
-offset_bottom = 93.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_font_sizes/font_size = 20
-
 [node name="Nbr_enemyLabel" type="Label" parent="HUD_InGame" unique_id=1345569655]
 offset_left = 525.0
 offset_top = 1.0

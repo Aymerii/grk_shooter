@@ -38,10 +38,8 @@ func _ready() -> void:
 			o.ramasse.connect(objet_ramasse)
 
 func _process(delta: float) -> void:
-	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)
-	$HUD_InGame/Nbr_enemyLabel.text = "Enemy : " + str(nb_tues)+ " / " + str(nb_total)
-	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.arme["damage"])
-	$HUD_InGame/ShieldLabel.text = "Shield : " + str(player.shield)
+	$HUD_InGame/BlocEnnemis/Valeur.text = str(nb_tues)+ "/" + str(nb_total)
+	$HUD_InGame/BlocBoules/Valeur.text = str(objets_pris)+ "/" + str(objets_total)
 	
 	if Input.is_action_just_pressed("exit"):
 		get_tree().paused = true
@@ -49,8 +47,7 @@ func _process(delta: float) -> void:
 		$HUD_Pause.visible = true
 
 func ennemi_mort():
-	nb_tues += 1
-	print(nb_tues, " / ", nb_total)
+	nb_tues += 1	
 	
 func objet_ramasse():
 	objets_pris += 1

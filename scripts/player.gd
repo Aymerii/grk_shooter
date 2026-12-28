@@ -53,13 +53,15 @@ func _process(delta):
 		changer_arme("shotgun")
 	
 	$CanvasLayer/BlocBalles/Valeur.text = str(arme["ammo"])
-	$CanvasLayer/MunLabel.visible = arme["ammo"] <= 0
 	$CanvasLayer/BlocPV/Valeur.text = str(hp)
 	$CanvasLayer/BlocShield/Valeur.text = str(shield)
-	$CanvasLayer/PorteeLabel.visible = false
+	var trop_loin = false
 	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
 		if global_position.distance_to(ray_cast_3d.get_collision_point()) > arme["portee"]:
-			$CanvasLayer/PorteeLabel.visible = true
+			trop_loin = true
+	$CanvasLayer/Croix.visible = trop_loin
+	$CanvasLayer/Crosshair.visible = !trop_loin
+
 		
 func _physics_process(delta):
 	if dead:
@@ -108,14 +110,11 @@ func shoot():
 		var target = ray_cast_3d.get_collider()  #on recupere l'objet 
 		if target.is_in_group("enemy") and global_position.distance_to(ray_cast_3d.get_collision_point()) <= arme["portee"]:
 			target.hit(arme["damage"])   #on lui fait des degats
-			
-		return
 
 func shoot_anim_done():
 	can_shoot = true
 	
 func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
-	print("l'ennemis fait -" + str(enemy.damage))
 	if dead:
 		return
 	else:	

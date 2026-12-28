@@ -39,10 +39,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 
-	if mode_jeu == "survie":
-		if player == null:
-			return
-		
+	if mode_jeu == "survie":		
 		direction = player.global_position - global_position
 		direction.y = 0.0
 		direction = direction.normalized()
@@ -53,9 +50,6 @@ func _physics_process(delta: float) -> void:
 	if mode_jeu == "campagne":
 		move_speed = vitesse_patrouille
 		var a_portee = global_position.distance_to(player.global_position) <= attack_range
-		
-		if direction == Vector3.ZERO:
-			pass #animation a mettre en idle
 			
 		if is_on_wall():
 			direction = get_wall_normal().rotated(Vector3.UP, deg_to_rad(randf_range(-60, 60)))
@@ -134,8 +128,6 @@ func calculer_vue() -> String:
 	
 		
 func choisir_animation():
-	if dead:
-		return
 	var vue = calculer_vue()
 	if animated_sprite_3d.animation.begins_with("attack") and animated_sprite_3d.is_playing():
 		return

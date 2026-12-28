@@ -22,10 +22,7 @@ func _ready() -> void:
 	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
 	
 func _process(delta: float) -> void:
-	$HUD_InGame/HpLabel.text = "Hp : " + str(player.hp) + "/" + str(player.max_hp)
 	$HUD_InGame/Nbr_enemyLabel.text = "Enemy : " + str(nbr_enemy)
-	$HUD_InGame/DegatLabel.text = "Dégâts : " + str(player.arme["damage"])
-	$HUD_InGame/ShieldLabel.text = "Shield : " + str(player.shield)
 	
 	if Input.is_action_just_pressed("exit"):
 		get_tree().paused = true
@@ -97,21 +94,3 @@ func _on_bouton_menu_pressed() -> void:
 func _on_sensi_slider_value_changed(value: float) -> void:
 	player.MOUSE_SENS = value
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(value)
-	
-	
-#A FAIRE
-#============= PROBLEMES ==========#
-
-#============= REVOIR =============#
-#Revoir pourquoi le reload avait bug quand je mettais pas 
-
-#============= SONS ===============#
-#AJOUTER MUSIQUE JEU
-
-#============= UI =================#
-#AJOUTER OPTION CHANGEMENT DE CROSSAIR
-
-#============= GAMEPLAY ===========#
-#AJOUT CHANGEMENT D'ARMES
-#MANCHE 10 LE 1 MUR S'OUVRE + CHANGEMENT SPAWN
-#AJOUT OBJET AU SOL ex:+vie +shield

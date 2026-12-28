@@ -19,6 +19,7 @@
 [ext_resource type="FontFile" uid="uid://c32mh7154gddd" path="res://assets/hud/PressStart2P-Regular.ttf" id="16_fulsm"]
 [ext_resource type="Texture2D" uid="uid://cg6xa4wnecjhv" path="res://assets/hud/bouclier.png" id="17_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://bva4moj5c2xgi" path="res://assets/hud/balles.png" id="17_fulsm"]
+[ext_resource type="Texture2D" uid="uid://dqw0btn4r8j7b" path="res://assets/hud/croix.png" id="19_60mlk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -121,38 +122,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=584338105]
 
-[node name="PorteeLabel" type="Label" parent="CanvasLayer" unique_id=158026776]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -34.5
-offset_top = -35.5
-offset_right = 34.5
-offset_bottom = -12.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-text = "Trop loin"
-
-[node name="MunLabel" type="Label" parent="CanvasLayer" unique_id=890046910]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -34.5
-offset_top = 22.5
-offset_right = 34.5
-offset_bottom = 45.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-text = "Plus de munitions"
-
 [node name="GunBase" type="Control" parent="CanvasLayer" unique_id=1921516641]
 layout_mode = 3
 anchors_preset = 7
@@ -173,20 +142,6 @@ scale = Vector2(1.6650391, 1.6601561)
 sprite_frames = SubResource("SpriteFrames_ur7pv")
 animation = &"idle"
 autoplay = "idle"
-
-[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=1986824611]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -3.0
-offset_top = -4.0
-offset_right = 3.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1.3262677, 0, 0, 0.58431375)
 
 [node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=832562150]
 visible = false
@@ -378,6 +333,36 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_fulsm")
 theme_override_font_sizes/font_size = 10
 text = "BALLES"
+
+[node name="Croix" type="TextureRect" parent="CanvasLayer" unique_id=887303661]
+self_modulate = Color(1, 0.15686275, 0.15686275, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_60mlk")
+expand_mode = 1
+
+[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=1776772067]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.58431375)
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=68152965]
 stream = ExtResource("3_qhqgy")
