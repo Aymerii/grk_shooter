@@ -17,6 +17,7 @@ var salles = []
 var chrono
 
 func _ready() -> void:
+	get_tree().call_group("cercle", "hide")
 	salles.append($Environment/SpawnPoints/Place)
 	vague_enemy(nbr_enemyMax) #vague 1
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
@@ -56,7 +57,7 @@ func vague_enemy(x):
 		var instance_enemy = choisir_ennemi().instantiate()
 		$Environment.add_child(instance_enemy)
 		instance_enemy.global_position = salles[i % salles.size()].get_children().pick_random().global_position
-		instance_enemy.global_position += Vector3(randf_range(-4, 4),0,randf_range(-4, 4))
+		instance_enemy.global_position += Vector3(randf_range(-1.4, 1.4),0,randf_range(-1.4, 1.4))
 		instance_enemy.mort.connect(enemy_dead)
 		
 func enemy_dead():
@@ -74,9 +75,11 @@ func enemy_dead():
 func vague_suivante():
 	vague_num += 1
 	wave_label.visible = true 
+	get_tree().call_group("cercle", "show")
 	chrono = get_tree().create_timer(10.0, false)
 	await chrono.timeout
 	wave_label.visible = false
+	get_tree().call_group("cercle", "hide")
 	vague_enemy(nbr_enemyMax)
 
 func _on_bouton_reprendre_pressed() -> void:
@@ -104,9 +107,10 @@ func ouvrir_porte(p):
 func acheter(a):
 	if a.type == "vie" and player.hp >= player.max_hp:
 		return
-		
 	argent -= a.prix
+	$AchatSound.stream = a.son
 	$AchatSound.play()
+	
 	if a.type == "munitions":
 		player.armes["shotgun"]["ammo"] += 10
 		player.armes["glock"]["ammo"] += 30

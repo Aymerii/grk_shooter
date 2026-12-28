@@ -222,7 +222,6 @@ autoplay = "walk_face"
 stream = ExtResource("35_2sbpf")
 volume_db = -8.0
 unit_size = 8.0
-bus = &"Sfx"
 
 [node name="EyePosition" type="Marker3D" parent="." unique_id=132461457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

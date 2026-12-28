@@ -421,7 +421,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pldpq")
 [node name="ShootSound" type="AudioStreamPlayer" parent="Sons" unique_id=68152965]
 stream = ExtResource("23_4ni07")
 volume_db = -8.0
-bus = &"Sfx"
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Sons" unique_id=1686104773]
 stream = ExtResource("24_ke2ow")

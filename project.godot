@@ -19,6 +19,10 @@ config/tags=PackedStringArray("3d", "projet_final")
 run/main_scene="uid://drnrp3y0lgxpd"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout=""
+
 [display]
 
 window/size/mode=3
