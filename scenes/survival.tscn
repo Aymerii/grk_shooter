@@ -1,79 +1,37 @@
 [gd_scene format=3 uid="uid://dmtfin4y38nxa"]
 
-[ext_resource type="Texture2D" uid="uid://c4pvh85vx0s14" path="res://assets/environment/floor_ground_grass.png" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://pfcfih1gvb26" path="res://scripts/survival.gd" id="1_qfnet"]
-[ext_resource type="Texture2D" uid="uid://bawkhlr17rfhh" path="res://assets/environment/wall_brick_stone_center_depth.png" id="2_k0juu"]
-[ext_resource type="Texture2D" uid="uid://bo54lmkjivj6a" path="res://assets/environment/floor_wood_planks_wide.png" id="4_4mrxx"]
-[ext_resource type="Texture2D" uid="uid://uk28at6ef5ot" path="res://assets/environment/floor_stone_sand_random_depth.png" id="5_7r4gi"]
-[ext_resource type="Texture2D" uid="uid://d1ym78e0fuat7" path="res://assets/environment/floor_tiles_blue_small.png" id="6_w7kh3"]
-[ext_resource type="Texture2D" uid="uid://0vw5sgb1uq1e" path="res://assets/environment/floor_tiles_tan_large.png" id="7_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://b53i7e7xkr4gn" path="res://assets/environment/floor_wood_planks.png" id="2_tb4mh"]
+[ext_resource type="PackedScene" uid="uid://byre78svmxtbr" path="res://scenes/porte.tscn" id="3_764je"]
+[ext_resource type="Texture2D" uid="uid://dqpbk1sof03bj" path="res://assets/hud/crane.png" id="4_renra"]
+[ext_resource type="PackedScene" uid="uid://dqkuwu2x74iw3" path="res://scenes/achat.tscn" id="4_sv614"]
+[ext_resource type="FontFile" uid="uid://c32mh7154gddd" path="res://assets/hud/PressStart2P-Regular.ttf" id="5_764je"]
+[ext_resource type="Texture2D" uid="uid://bckawob4uehxl" path="res://assets/objets/cartouches_grand.png" id="5_igjum"]
+[ext_resource type="Texture2D" uid="uid://45xmlo65rknx" path="res://assets/objets/bouclier_vert.png" id="6_f4jpg"]
+[ext_resource type="Texture2D" uid="uid://vindunf32tgs" path="res://assets/hud/pieces.png" id="6_pldpq"]
+[ext_resource type="Texture2D" uid="uid://d3oqjas3w83ee" path="res://assets/objets/soin_grand.png" id="7_igjum"]
 
 [sub_resource type="Environment" id="Environment_e5uuo"]
 background_mode = 1
 background_color = Color(0.6996495, 0.6996551, 0.6996524, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0juu"]
-albedo_texture = ExtResource("1_4wyf3")
-uv1_scale = Vector3(250, 250, 0)
+[sub_resource type="NavigationMesh" id="NavigationMesh_renra"]
+vertices = PackedVector3Array(-28.75, 0.5, -28.75, -28.75, 0.5, -7, 5, 0.5, -7, 5, 0.5, -28.75, 7.25, 0.5, -28.75, 7.25, 0.5, -7, 29, 0.5, -7, 29, 0.5, -28.75, 5.75, 3.5, -6.25, 5.75, 3.5, -5.75, 6.25, 3.5, -5.75, 6.25, 3.5, -6.25, -28.75, 0.5, -4.75, -28.75, 0.5, 29, 5, 0.5, 29, 5, 0.5, -4.75, 7.25, 0.5, -4.75, 7.25, 0.5, 29, 29, 0.5, 29, 29, 0.5, -4.75)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(11, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17)]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_nnsk1"]
-size = Vector2(5, 5)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4wyf3"]
-data = PackedVector3Array(2.5, 0, 2.5, -2.5, 0, 2.5, 2.5, 0, -2.5, -2.5, 0, 2.5, -2.5, 0, -2.5, 2.5, 0, -2.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71j4m"]
-albedo_texture = ExtResource("2_k0juu")
-uv1_scale = Vector3(40, 2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_qfnet"]
-size = Vector3(40.273193, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_qfnet"]
-data = PackedVector3Array(-18.1675, 0.5, 0.5, 18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, -18.1675, 0.5, -0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, -18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, -18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, 0.5, -0.5, 18.1675, 0.5, -0.5, -18.1675, -0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, -0.5, -0.5, -18.1675, -0.5, -0.5)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4mrxx"]
-data = PackedVector3Array(-18.1675, 0.5, 0.5, 18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, -18.1675, 0.5, -0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, -18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, -18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, 0.5, -0.5, 18.1675, 0.5, -0.5, -18.1675, -0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, -0.5, -0.5, -18.1675, -0.5, -0.5)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_i7141"]
-data = PackedVector3Array(-18.1675, 0.5, 0.5, 18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, -18.1675, 0.5, -0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, -18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, -18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, 0.5, -0.5, 18.1675, 0.5, -0.5, -18.1675, -0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, -0.5, -0.5, -18.1675, -0.5, -0.5)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7r4gi"]
-data = PackedVector3Array(-18.1675, 0.5, 0.5, 18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, -18.1675, 0.5, -0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, 0.5, -0.5, 18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, -18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, 0.5, 0.5, -18.1675, 0.5, 0.5, 18.1675, 0.5, -0.5, -18.1675, 0.5, 0.5, -18.1675, 0.5, -0.5, 18.1675, 0.5, -0.5, -18.1675, -0.5, 0.5, 18.1675, -0.5, 0.5, -18.1675, -0.5, -0.5, 18.1675, -0.5, 0.5, 18.1675, -0.5, -0.5, -18.1675, -0.5, -0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5onr"]
-albedo_texture = ExtResource("4_4mrxx")
-uv1_scale = Vector3(1, 3, 2)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bfh2"]
+albedo_texture = ExtResource("2_tb4mh")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_7r4gi"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3hyu"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k0juu"]
-data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhx03"]
-albedo_texture = ExtResource("5_7r4gi")
-uv1_scale = Vector3(2, 3, 1)
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_4wyf3"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7kh3"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8fc1"]
-albedo_texture = ExtResource("6_w7kh3")
-uv1_scale = Vector3(2, 3, 1)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo05s"]
-albedo_texture = ExtResource("7_e3hyu")
-uv1_scale = Vector3(2, 3, 2)
-uv1_triplanar = true
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbxna"]
+bg_color = Color(0.05882353, 0.05882353, 0.07058824, 0.7254902)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
 
 [node name="Survival" type="Node3D" unique_id=656186360]
 script = ExtResource("1_qfnet")
@@ -87,135 +45,156 @@ shadow_enabled = true
 
 [node name="Environment" type="Node3D" parent="." unique_id=1766525728]
 
-[node name="Ground" type="MeshInstance3D" parent="Environment" unique_id=1692775480]
-transform = Transform3D(34.89956, 0, 0, 0, 2.908539, 0, 0, 0, 29.105328, 0.0066547394, -0.019594193, 0.006796837)
-material_override = SubResource("StandardMaterial3D_k0juu")
-mesh = SubResource("PlaneMesh_nnsk1")
+[node name="Navigation" type="NavigationRegion3D" parent="Environment" unique_id=2077409989]
+navigation_mesh = SubResource("NavigationMesh_renra")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Ground" unique_id=405081856]
+[node name="Sol" type="CSGBox3D" parent="Environment/Navigation" unique_id=1784399592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_8bfh2")
+use_collision = true
+size = Vector3(61, 1, 61)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground/StaticBody3D" unique_id=1082657864]
-shape = SubResource("ConcavePolygonShape3D_4wyf3")
+[node name="Murs" type="Node3D" parent="Environment/Navigation" unique_id=625357634]
 
-[node name="mur_nord" type="MeshInstance3D" parent="Environment" unique_id=11653017]
-transform = Transform3D(1, 0, 0, 0, 6.2480416, 0, 0, 0, 1, 0, 2.666, -20)
-material_override = SubResource("StandardMaterial3D_71j4m")
-mesh = SubResource("BoxMesh_qfnet")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+[node name="Nord" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1190166632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -30)
+use_collision = true
+size = Vector3(61, 3, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/mur_nord" unique_id=479515135]
+[node name="Sud" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=762523055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 30)
+use_collision = true
+size = Vector3(61, 3, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/mur_nord/StaticBody3D" unique_id=1826239568]
-shape = SubResource("ConcavePolygonShape3D_qfnet")
+[node name="Ouest" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1309463349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 59)
 
-[node name="mur_sud" type="MeshInstance3D" parent="Environment" unique_id=1502684522]
-transform = Transform3D(1, 0, 0, 0, 6.2480416, 0, 0, 0, 1, 0, 2.666, 20)
-material_override = SubResource("StandardMaterial3D_71j4m")
-mesh = SubResource("BoxMesh_qfnet")
-skeleton = NodePath("../Block3")
-surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+[node name="Est" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1170781300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 59)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/mur_sud" unique_id=255217692]
+[node name="Milieu_Nord" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=509529946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -25)
+use_collision = true
+size = Vector3(1, 3, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/mur_sud/StaticBody3D" unique_id=1270717500]
-shape = SubResource("ConcavePolygonShape3D_4mrxx")
+[node name="Milieu_Centre" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1640780409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -3)
+use_collision = true
+size = Vector3(1, 3, 26)
 
-[node name="mur_est" type="MeshInstance3D" parent="Environment" unique_id=1371979958]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 6.2480416, 0, -1, 0, -4.371139e-08, 20, 2.666, 0)
-material_override = SubResource("StandardMaterial3D_71j4m")
-mesh = SubResource("BoxMesh_qfnet")
-skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+[node name="Milieu_Sud" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=289699468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 22)
+use_collision = true
+size = Vector3(1, 3, 16)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/mur_est" unique_id=1359930349]
+[node name="Travers_Ouest" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=584451569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.5, -6)
+use_collision = true
+size = Vector3(16, 3, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/mur_est/StaticBody3D" unique_id=645730412]
-shape = SubResource("ConcavePolygonShape3D_i7141")
+[node name="Travers_Centre" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1544278299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -6)
+use_collision = true
+size = Vector3(26, 3, 1)
 
-[node name="mur_ouest" type="MeshInstance3D" parent="Environment" unique_id=1155252929]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 6.2480416, 0, -1, 0, -4.371139e-08, -20, 2.666, 0)
-material_override = SubResource("StandardMaterial3D_71j4m")
-mesh = SubResource("BoxMesh_qfnet")
-skeleton = NodePath("../Block3")
-surface_material_override/0 = SubResource("StandardMaterial3D_4wyf3")
+[node name="Travers_Est" type="CSGBox3D" parent="Environment/Navigation/Murs" unique_id=1825750621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.5, -6)
+use_collision = true
+size = Vector3(10, 3, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/mur_ouest" unique_id=1865180653]
+[node name="Portes" type="Node3D" parent="Environment/Navigation" unique_id=1224297726]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/mur_ouest/StaticBody3D" unique_id=444416688]
-shape = SubResource("ConcavePolygonShape3D_7r4gi")
+[node name="Porte1" parent="Environment/Navigation/Portes" unique_id=863524608 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 12)
+prix = 500
+salle1 = NodePath("../../../SpawnPoints/Place")
+salle2 = NodePath("../../../SpawnPoints/Est")
 
-[node name="Block2" type="MeshInstance3D" parent="Environment" unique_id=1149632295]
-transform = Transform3D(1, 0, 0, 0, 2.4996083, 0, 0, 0, 1, 6.455066, 1.332214, -8.110181)
-material_override = SubResource("StandardMaterial3D_q5onr")
-mesh = SubResource("BoxMesh_7r4gi")
-surface_material_override/0 = SubResource("StandardMaterial3D_e3hyu")
+[node name="Porte2" parent="Environment/Navigation/Portes" unique_id=998490589 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 1.5, -6)
+prix = 750
+salle1 = NodePath("../../../SpawnPoints/Est")
+salle2 = NodePath("../../../SpawnPoints/Nord_Est")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Block2" unique_id=383600366]
+[node name="Porte3" parent="Environment/Navigation/Portes" unique_id=1467735029 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -18)
+prix = 1000
+salle1 = NodePath("../../../SpawnPoints/Nord_Est")
+salle2 = NodePath("../../../SpawnPoints/Nord_Ouest")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Block2/StaticBody3D" unique_id=1611054404]
-shape = SubResource("ConcavePolygonShape3D_k0juu")
-
-[node name="Block5" type="MeshInstance3D" parent="Environment" unique_id=1696052066]
-transform = Transform3D(1, 0, 0, 0, 2.4996083, 0, 0, 0, 1, 11.190257, 1.2524287, -2.7482243)
-material_override = SubResource("StandardMaterial3D_jhx03")
-mesh = SubResource("BoxMesh_4wyf3")
-surface_material_override/0 = SubResource("StandardMaterial3D_w7kh3")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Block5" unique_id=709090487]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Block5/StaticBody3D" unique_id=999928794]
-shape = SubResource("ConcavePolygonShape3D_k0juu")
-
-[node name="Block6" type="MeshInstance3D" parent="Environment" unique_id=1991592461]
-transform = Transform3D(1, 0, 0, 0, 2.4996083, 0, 0, 0, 1, 4.5021267, 1.2524287, 2.10328)
-material_override = SubResource("StandardMaterial3D_o8fc1")
-mesh = SubResource("BoxMesh_4wyf3")
-surface_material_override/0 = SubResource("StandardMaterial3D_w7kh3")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Block6" unique_id=389305520]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Block6/StaticBody3D" unique_id=1042228635]
-shape = SubResource("ConcavePolygonShape3D_k0juu")
-
-[node name="Block3" type="MeshInstance3D" parent="Environment" unique_id=831595547]
-transform = Transform3D(1, 0, 0, 0, 2.4996083, 0, 0, 0, 1, -1.8945346, 1.332214, -4.155638)
-material_override = SubResource("StandardMaterial3D_xo05s")
-mesh = SubResource("BoxMesh_7r4gi")
-surface_material_override/0 = SubResource("StandardMaterial3D_e3hyu")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Block3" unique_id=1058247181]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Block3/StaticBody3D" unique_id=1427087373]
-shape = SubResource("ConcavePolygonShape3D_k0juu")
+[node name="Porte4" parent="Environment/Navigation/Portes" unique_id=1584349223 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, 1.5, -6)
+prix = 1500
+salle1 = NodePath("../../../SpawnPoints/Nord_Ouest")
+salle2 = NodePath("../../../SpawnPoints/Place")
 
 [node name="SpawnPoints" type="Node3D" parent="Environment" unique_id=884469461]
 
-[node name="Spawn1" type="Marker3D" parent="Environment/SpawnPoints" unique_id=1050579466]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.404129, 0, -16.080051)
+[node name="Place" type="Node3D" parent="Environment/SpawnPoints" unique_id=72630352]
 
-[node name="Spawn2" type="Marker3D" parent="Environment/SpawnPoints" unique_id=1772595934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.335318, 0, -16.080051)
+[node name="Spawn1" type="Marker3D" parent="Environment/SpawnPoints/Place" unique_id=1050579466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 25)
 
-[node name="Spawn3" type="Marker3D" parent="Environment/SpawnPoints" unique_id=2036467138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.404129, 0, 15.817764)
+[node name="Spawn2" type="Marker3D" parent="Environment/SpawnPoints/Place" unique_id=1772595934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25)
 
-[node name="Spawn4" type="Marker3D" parent="Environment/SpawnPoints" unique_id=2058437560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.768963, 0, 15.971191)
+[node name="Spawn3" type="Marker3D" parent="Environment/SpawnPoints/Place" unique_id=2036467138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 0)
 
-[node name="Spawn5" type="Marker3D" parent="Environment/SpawnPoints" unique_id=312407195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.404129, 0, 0.10094452)
+[node name="Est" type="Node3D" parent="Environment/SpawnPoints" unique_id=832044228]
 
-[node name="Spawn6" type="Marker3D" parent="Environment/SpawnPoints" unique_id=656110046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.766102, 0, 0.10094452)
+[node name="Spawn1" type="Marker3D" parent="Environment/SpawnPoints/Est" unique_id=1695201270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
 
-[node name="Spawn7" type="Marker3D" parent="Environment/SpawnPoints" unique_id=671701061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1942215, 0, 15.971191)
+[node name="Spawn2" type="Marker3D" parent="Environment/SpawnPoints/Est" unique_id=2033677426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
 
-[node name="Spawn8" type="Marker3D" parent="Environment/SpawnPoints" unique_id=1663396463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1942215, 0, -16.103645)
+[node name="Spawn3" type="Marker3D" parent="Environment/SpawnPoints/Est" unique_id=698269366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 24)
+
+[node name="Nord_Est" type="Node3D" parent="Environment/SpawnPoints" unique_id=29420821]
+
+[node name="Spawn1" type="Marker3D" parent="Environment/SpawnPoints/Nord_Est" unique_id=1805848216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -24)
+
+[node name="Spawn2" type="Marker3D" parent="Environment/SpawnPoints/Nord_Est" unique_id=2115647578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -24)
+
+[node name="Nord_Ouest" type="Node3D" parent="Environment/SpawnPoints" unique_id=1867983703]
+
+[node name="Spawn1" type="Marker3D" parent="Environment/SpawnPoints/Nord_Ouest" unique_id=1646966969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -24)
+
+[node name="Spawn2" type="Marker3D" parent="Environment/SpawnPoints/Nord_Ouest" unique_id=1254450617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="Spawn3" type="Marker3D" parent="Environment/SpawnPoints/Nord_Ouest" unique_id=1304487442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -12)
+
+[node name="Achats" type="Node3D" parent="Environment" unique_id=399099045]
+
+[node name="Achat_Munitions" parent="Environment/Achats" unique_id=1518904988 instance=ExtResource("4_sv614")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, 12)
+image = ExtResource("5_igjum")
+
+[node name="Achat_Shield" parent="Environment/Achats" unique_id=352812739 instance=ExtResource("4_sv614")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 12)
+type = "shield"
+prix = 150
+image = ExtResource("6_f4jpg")
+
+[node name="Achat_Vie" parent="Environment/Achats" unique_id=1782250158 instance=ExtResource("4_sv614")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, -18)
+type = "vie"
+prix = 200
+image = ExtResource("7_igjum")
 
 [node name="Player" parent="." unique_id=1115343821 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
 
 [node name="HUD_NextWave" type="CanvasLayer" parent="." unique_id=2146945290]
 process_mode = 3
@@ -228,43 +207,110 @@ offset_bottom = 152.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
 
-[node name="BoostPanel" type="PanelContainer" parent="HUD_NextWave" unique_id=767835309]
-visible = false
-offset_left = 432.0
-offset_top = 157.0
-offset_right = 720.0
-offset_bottom = 301.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD_NextWave/BoostPanel" unique_id=2069466504]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="BoostTitle" type="Label" parent="HUD_NextWave/BoostPanel/VBoxContainer" unique_id=1744404274]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Choose your upgrade"
-
-[node name="Boost1" type="Button" parent="HUD_NextWave/BoostPanel/VBoxContainer" unique_id=196807389]
-layout_mode = 2
-text = "Augmenter les hp"
-
-[node name="Boost2" type="Button" parent="HUD_NextWave/BoostPanel/VBoxContainer" unique_id=751939449]
-layout_mode = 2
-text = "Augmenter les dégâts"
-
-[node name="Boost3" type="Button" parent="HUD_NextWave/BoostPanel/VBoxContainer" unique_id=1387591763]
-layout_mode = 2
-text = "Augmenter les munitions"
-
 [node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=413096430]
 
-[node name="Nbr_enemyLabel" type="Label" parent="HUD_InGame" unique_id=1345569655]
-offset_left = 525.0
-offset_top = 1.0
-offset_right = 565.0
-offset_bottom = 29.0
-theme_override_colors/font_color = Color(1.5161187e-06, 0.6480731, 0.16167644, 1)
-theme_override_font_sizes/font_size = 20
+[node name="BlocEnnemis" type="Panel" parent="HUD_InGame" unique_id=801761618]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -370.0
+offset_top = 18.0
+offset_right = -200.0
+offset_bottom = 92.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kbxna")
+
+[node name="Icone" type="TextureRect" parent="HUD_InGame/BlocEnnemis" unique_id=1933698657]
+self_modulate = Color(0.37254903, 0.8156863, 0.40784314, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 58.0
+offset_bottom = 60.0
+texture = ExtResource("4_renra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Valeur" type="Label" parent="HUD_InGame/BlocEnnemis" unique_id=1983682167]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 20.0
+offset_right = 128.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.37254903, 0.8156863, 0.40784314, 1)
+theme_override_fonts/font = ExtResource("5_764je")
+theme_override_font_sizes/font_size = 18
+text = "50"
+
+[node name="Titre" type="Label" parent="HUD_InGame/BlocEnnemis" unique_id=1085528344]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_764je")
+theme_override_font_sizes/font_size = 10
+text = "ENNEMIS"
+
+[node name="BlocArgent" type="Panel" parent="HUD_InGame" unique_id=1856657210]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 92.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kbxna")
+
+[node name="Icone" type="TextureRect" parent="HUD_InGame/BlocArgent" unique_id=1659800481]
+self_modulate = Color(1, 0.8039216, 0.27450982, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 58.0
+offset_bottom = 60.0
+texture = ExtResource("6_pldpq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Valeur" type="Label" parent="HUD_InGame/BlocArgent" unique_id=1330739282]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 20.0
+offset_right = 128.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.8039216, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("5_764je")
+theme_override_font_sizes/font_size = 18
+text = "1"
+
+[node name="Titre" type="Label" parent="HUD_InGame/BlocArgent" unique_id=1409191023]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 128.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_764je")
+theme_override_font_sizes/font_size = 10
+text = "ARGENT"
+
+[node name="ActionLabel" type="Label" parent="HUD_InGame" unique_id=236253742]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = 76.0
+offset_right = 136.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_764je")
+text = "E : ouvrir (1000)"
 
 [node name="HUD_Pause" type="CanvasLayer" parent="." unique_id=476591546]
 process_mode = 3
@@ -313,9 +359,6 @@ text = "Reprendre"
 layout_mode = 2
 text = "Menu principal"
 
-[connection signal="pressed" from="HUD_NextWave/BoostPanel/VBoxContainer/Boost1" to="." method="_on_boost_1_pressed"]
-[connection signal="pressed" from="HUD_NextWave/BoostPanel/VBoxContainer/Boost2" to="." method="_on_boost_2_pressed"]
-[connection signal="pressed" from="HUD_NextWave/BoostPanel/VBoxContainer/Boost3" to="." method="_on_boost_3_pressed"]
 [connection signal="value_changed" from="HUD_Pause/VBoxContainer/SensiSlider" to="." method="_on_sensi_slider_value_changed"]
 [connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonReprendre" to="." method="_on_bouton_reprendre_pressed"]
 [connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonMenu" to="." method="_on_bouton_menu_pressed"]

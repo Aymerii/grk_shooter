@@ -40,7 +40,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if mode_jeu == "survie":		
-		direction = player.global_position - global_position
+		$NavigationAgent3D.target_position = player.global_position
+		direction = $NavigationAgent3D.get_next_path_position() - global_position
 		direction.y = 0.0
 		direction = direction.normalized()
 		

@@ -55,8 +55,10 @@ func _process(delta):
 	$CanvasLayer/BlocBalles/Valeur.text = str(arme["ammo"])
 	$CanvasLayer/BlocPV/Valeur.text = str(hp)
 	$CanvasLayer/BlocShield/Valeur.text = str(shield)
+	$CanvasLayer/BordsRouges.visible = hp <= 15
+	
 	var trop_loin = false
-	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().is_in_group("enemy"):
+	if ray_cast_3d.get_collider() != null and ray_cast_3d.get_collider().is_in_group("enemy"):
 		if global_position.distance_to(ray_cast_3d.get_collision_point()) > arme["portee"]:
 			trop_loin = true
 	$CanvasLayer/Croix.visible = trop_loin
@@ -106,7 +108,7 @@ func shoot():
 	
 	arme["ammo"] -= 1
 	
-	if ray_cast_3d.is_colliding(): #si le raycast entre en collision avec objet 
+	if ray_cast_3d.get_collider() != null:
 		var target = ray_cast_3d.get_collider()  #on recupere l'objet 
 		if target.is_in_group("enemy") and global_position.distance_to(ray_cast_3d.get_collision_point()) <= arme["portee"]:
 			target.hit(arme["damage"])   #on lui fait des degats
@@ -126,6 +128,7 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 			
 		if hp <= 0:
 			dead = true
+			$CanvasLayer/BlocPV/Valeur.text = "0"
 			$CanvasLayer/DeathScreen.show()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 

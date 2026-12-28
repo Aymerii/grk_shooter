@@ -99,6 +99,15 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pldpq"]
+draw_center = false
+border_width_left = 90
+border_width_top = 90
+border_width_right = 90
+border_width_bottom = 90
+border_color = Color(0.78431374, 0, 0, 0.6)
+border_blend = true
+
 [node name="Player" type="CharacterBody3D" unique_id=1422797493 groups=["player"]]
 process_mode = 1
 collision_layer = 2
@@ -363,6 +372,18 @@ offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.58431375)
+
+[node name="BordsRouges" type="Panel" parent="CanvasLayer" unique_id=450127438]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pldpq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer/BordsRouges" unique_id=1170298889]
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=68152965]
 stream = ExtResource("3_qhqgy")

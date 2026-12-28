@@ -241,5 +241,7 @@ modulate = Color(1, 0, 0, 1)
 text = "test"
 font_size = 106
 
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=670677114]
+
 [connection signal="timeout" from="HitFlashTimer" to="." method="_on_hit_flash_timer_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
