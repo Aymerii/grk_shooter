@@ -30,6 +30,12 @@ var derniere_pos : Vector3
 signal mort
 
 func _ready() -> void:
+	if mode_jeu == "survie":
+		move_speed = vitesse_poursuite * 0.8
+		if shield == 0:#seul le outleader pourra tirer de loin 
+			attack_range = 2.0
+			hp = 50 #reduction de la vie hindring juste pour le mode survie
+			
 	if mode_jeu == "campagne":
 		direction = Vector3(randf_range(-1, 1),0,randf_range(-1, 1)).normalized()
 		pos_initial = global_position

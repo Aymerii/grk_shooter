@@ -5,6 +5,8 @@ extends Node3D
 
 #RECUPERATION NOEUDS
 const tscn_enemy = preload("res://scenes/enemy.tscn")
+const tscn_hindring = preload("res://scenes/hindring.tscn")
+const tscn_outleader = preload("res://scenes/outleader.tscn")
 
 #PARAMETRE JEU
 var nbr_enemyMax = 3
@@ -12,6 +14,7 @@ var nbr_enemy = 3
 var vague_num = 1
 var argent = 0
 var salles = []
+var chrono
 
 func _ready() -> void:
 	salles.append($Environment/SpawnPoints/Place)
@@ -23,6 +26,8 @@ func _process(delta: float) -> void:
 	$HUD_InGame/BlocEnnemis/Valeur.text = str(nbr_enemy)
 	$HUD_InGame/BlocArgent/Valeur.text = str(argent)
 	$HUD_InGame/ActionLabel.visible = false
+	if chrono != null:
+		wave_label.text = "Vague " + str(vague_num)+ "\n" + str(int(chrono.time_left) +1)
 		
 	for p in get_tree().get_nodes_in_group("porte"):
 		if p.get_node("Zone").overlaps_body(player):
@@ -46,7 +51,7 @@ func _process(delta: float) -> void:
 	
 func vague_enemy(x):
 	for i in range(x):
-		var instance_enemy = tscn_enemy.instantiate()
+		var instance_enemy = choisir_ennemi().instantiate()
 		$Environment.add_child(instance_enemy)
 		instance_enemy.global_position = salles[i % salles.size()].get_children().pick_random().global_position
 		instance_enemy.global_position += Vector3(randf_range(-4, 4),0,randf_range(-4, 4))
@@ -54,21 +59,21 @@ func vague_enemy(x):
 		
 func enemy_dead():
 	nbr_enemy -= 1
-	argent += 50
+	argent += 75
 	
 	if nbr_enemy <= 0:
-		await get_tree().create_timer(2.0).timeout #await temporaire a modif
+		await get_tree().create_timer(2.0).timeout
 		get_tree().call_group("enemy", "queue_free")
 		if nbr_enemyMax < 30:
-			nbr_enemyMax += 3
+			nbr_enemyMax += 2
 		nbr_enemy = nbr_enemyMax
 		vague_suivante()
 
 func vague_suivante():
 	vague_num += 1
-	wave_label.text = "Vague " + str(vague_num)
 	wave_label.visible = true 
-	await get_tree().create_timer(2.0).timeout
+	chrono = get_tree().create_timer(10.0, false)
+	await chrono.timeout
 	wave_label.visible = false
 	vague_enemy(nbr_enemyMax)
 
@@ -99,11 +104,28 @@ func acheter(a):
 		
 	argent -= a.prix
 	if a.type == "munitions":
-		player.armes["shotgun"]["ammo"] += 5
-		player.armes["glock"]["ammo"] += 20
+		player.armes["shotgun"]["ammo"] += 10
+		player.armes["glock"]["ammo"] += 30
+		if player.a_mitraillette:
+			player.armes["mitraillette"]["ammo"] += 60
 	if a.type == "shield":
 		player.shield += 15
 	if a.type == "vie":
 		player.hp += 25
 		if player.hp > player.max_hp:
 			player.hp = player.max_hp
+			
+	if a.type == "mitraillette":
+		player.a_mitraillette = true
+		player.armes["mitraillette"]["ammo"] += 100
+		player.changer_arme("mitraillette")
+		a.queue_free()
+		
+func choisir_ennemi():
+	if vague_num <= 2:
+		return tscn_enemy
+	if vague_num % 5 == 3:
+		return tscn_hindring
+	if randi_range(1, 5) == 1:
+		return tscn_outleader
+	return [tscn_enemy, tscn_hindring].pick_random()

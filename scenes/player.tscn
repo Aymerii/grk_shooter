@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c45yq3t5njysn" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://cgyt3g30v4wtq" path="res://assets/weapons/Glock/GLOCK_0001.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://ce7xe3b31gf5g" path="res://assets/weapons/MachineGun/MACHINEGUN_0001.png" id="3_4ni07"]
 [ext_resource type="AudioStream" uid="uid://ccvlo3pqmh8s7" path="res://assets/sons/revolver_shot1.wav" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://j5wy0nf4qoen" path="res://assets/weapons/Glock/GLOCK_0002.png" id="3_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://b5oh38ypftlvc" path="res://assets/weapons/MachineGun/MACHINEGUN_0002.png" id="4_l71n6"]
 [ext_resource type="Texture2D" uid="uid://bc1eok8fco8en" path="res://assets/weapons/Glock/GLOCK_0003.png" id="4_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://l2gtsf74bajp" path="res://assets/weapons/Glock/GLOCK_0004.png" id="5_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://cfjkuwia46njn" path="res://assets/weapons/MachineGun/MACHINEGUN_0003.png" id="5_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://m2o6112gmhni" path="res://assets/weapons/Glock/GLOCK_0005.png" id="6_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://dblq3whw61ysg" path="res://assets/weapons/Glock/GLOCK_0006.png" id="7_jej6c"]
 [ext_resource type="Texture2D" uid="uid://b74v6q34scclr" path="res://assets/weapons/Glock/GLOCK_0007.png" id="8_f1ej7"]
@@ -32,6 +35,28 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4ni07")
+}],
+"loop": 1,
+"name": &"mitra_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l71n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ke2ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4ni07")
+}],
+"loop": 0,
+"name": &"mitra_shoot",
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -149,8 +174,10 @@ texture_filter = 1
 position = Vector2(18, -173.00002)
 scale = Vector2(1.6650391, 1.6601561)
 sprite_frames = SubResource("SpriteFrames_ur7pv")
-animation = &"idle"
+animation = &"mitra_shoot"
 autoplay = "idle"
+frame = 2
+frame_progress = 0.8868268
 
 [node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=832562150]
 visible = false

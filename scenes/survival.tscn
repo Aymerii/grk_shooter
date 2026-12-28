@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://45xmlo65rknx" path="res://assets/objets/bouclier_vert.png" id="6_f4jpg"]
 [ext_resource type="Texture2D" uid="uid://vindunf32tgs" path="res://assets/hud/pieces.png" id="6_pldpq"]
 [ext_resource type="Texture2D" uid="uid://d3oqjas3w83ee" path="res://assets/objets/soin_grand.png" id="7_igjum"]
+[ext_resource type="Texture2D" uid="uid://drceq1dsvfxao" path="res://assets/objets/mitraillette.png" id="8_f4jpg"]
 
 [sub_resource type="Environment" id="Environment_e5uuo"]
 background_mode = 1
@@ -110,25 +111,24 @@ size = Vector3(10, 3, 1)
 
 [node name="Porte1" parent="Environment/Navigation/Portes" unique_id=863524608 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 12)
-prix = 500
 salle1 = NodePath("../../../SpawnPoints/Place")
 salle2 = NodePath("../../../SpawnPoints/Est")
 
 [node name="Porte2" parent="Environment/Navigation/Portes" unique_id=998490589 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 1.5, -6)
-prix = 750
+prix = 500
 salle1 = NodePath("../../../SpawnPoints/Est")
 salle2 = NodePath("../../../SpawnPoints/Nord_Est")
 
 [node name="Porte3" parent="Environment/Navigation/Portes" unique_id=1467735029 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -18)
-prix = 1000
+prix = 750
 salle1 = NodePath("../../../SpawnPoints/Nord_Est")
 salle2 = NodePath("../../../SpawnPoints/Nord_Ouest")
 
 [node name="Porte4" parent="Environment/Navigation/Portes" unique_id=1584349223 node_paths=PackedStringArray("salle1", "salle2") instance=ExtResource("3_764je")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12, 1.5, -6)
-prix = 1500
+prix = 1000
 salle1 = NodePath("../../../SpawnPoints/Nord_Ouest")
 salle2 = NodePath("../../../SpawnPoints/Place")
 
@@ -181,8 +181,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, 12)
 image = ExtResource("5_igjum")
 
+[node name="Achat_Munitions2" parent="Environment/Achats" unique_id=46023279 instance=ExtResource("4_sv614")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 3)
+image = ExtResource("5_igjum")
+
 [node name="Achat_Shield" parent="Environment/Achats" unique_id=352812739 instance=ExtResource("4_sv614")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, -18)
 type = "shield"
 prix = 150
 image = ExtResource("6_f4jpg")
@@ -192,6 +196,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, -18)
 type = "vie"
 prix = 200
 image = ExtResource("7_igjum")
+
+[node name="Achat_Mitraillette" parent="Environment/Achats" unique_id=1584417457 instance=ExtResource("4_sv614")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 12)
+type = "mitraillette"
+prix = 300
+image = ExtResource("8_f4jpg")
 
 [node name="Player" parent="." unique_id=1115343821 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
@@ -204,8 +214,10 @@ offset_left = 517.0
 offset_top = 110.0
 offset_right = 631.0
 offset_bottom = 152.0
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
 
 [node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=413096430]
 

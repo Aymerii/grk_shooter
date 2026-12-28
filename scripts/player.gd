@@ -8,6 +8,7 @@ extends CharacterBody3D
 var hp = 50
 var max_hp = 50
 var shield = 15
+var a_mitraillette = false
 
 var vitesse_marche = 5.0
 var gravity = 14.0
@@ -15,6 +16,7 @@ var gravity = 14.0
 var armes = {
 	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50, "idle": "idle","shoot": "shoot"},
 	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10, "idle": "shotgun_idle","shoot": "shotgun_shoot"},
+	"mitraillette" : {"damage": 15,"portee": 12.0, "ammo": 0, "idle": "mitra_idle","shoot": "mitra_shoot"},
 }
 var arme = armes["glock"]
 
@@ -46,11 +48,15 @@ func _process(delta):
 	#SHOOT	
 	if Input.is_action_just_pressed("shoot"):
 		shoot()	
+	if Input.is_action_pressed("shoot") and arme == armes["mitraillette"]:
+		shoot()
 		
 	if Input.is_action_just_pressed("arme_1"):
 		changer_arme("glock")
 	if Input.is_action_just_pressed("arme_2"):
 		changer_arme("shotgun")
+	if Input.is_action_just_pressed("arme_3") and a_mitraillette:
+		changer_arme("mitraillette")
 	
 	$CanvasLayer/BlocBalles/Valeur.text = str(arme["ammo"])
 	$CanvasLayer/BlocPV/Valeur.text = str(hp)
