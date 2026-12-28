@@ -26,6 +26,8 @@ func _process(delta: float) -> void:
 	$HUD_InGame/BlocEnnemis/Valeur.text = str(nbr_enemy)
 	$HUD_InGame/BlocArgent/Valeur.text = str(argent)
 	$HUD_InGame/ActionLabel.visible = false
+	player.get_node("CanvasLayer/DeathScreen/Panel/Label").text = "Mort à la vague " + str(vague_num)
+	
 	if chrono != null:
 		wave_label.text = "Vague " + str(vague_num)+ "\n" + str(int(chrono.time_left) +1)
 		
@@ -91,6 +93,7 @@ func _on_sensi_slider_value_changed(value: float) -> void:
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(value)
 	
 func ouvrir_porte(p):
+	$PorteSound.play()
 	for s in [p.salle1, p.salle2]:
 		if s not in salles:
 			salles.append(s)
@@ -103,6 +106,7 @@ func acheter(a):
 		return
 		
 	argent -= a.prix
+	$AchatSound.play()
 	if a.type == "munitions":
 		player.armes["shotgun"]["ammo"] += 10
 		player.armes["glock"]["ammo"] += 30

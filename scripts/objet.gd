@@ -26,6 +26,10 @@ func _on_body_entered(body):
 		body.armes["glock"]["ammo"] += quantite
 	if type == "mun_pompe":
 		body.armes["shotgun"]["ammo"] += quantite
+	if type == "special":
+		body.get_node("Sons/BouleSound").play()
+	else:
+		body.get_node("Sons/RamassageSound").play()
 	
 	ramasse.emit()
 	queue_free()

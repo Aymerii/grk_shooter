@@ -39,6 +39,7 @@
 [ext_resource type="Texture2D" uid="uid://sl14yd7r1xcf" path="res://assets/monsters/hindring/profil_2/hindring_walk2.png" id="37_7xyg1"]
 [ext_resource type="Texture2D" uid="uid://3onfjprr2wjx" path="res://assets/monsters/hindring/profil_2/hindring_walk3.png" id="38_2wdv6"]
 [ext_resource type="Texture2D" uid="uid://drds5ncet1e81" path="res://assets/monsters/hindring/profil_2/hindring_walk4.png" id="39_18pkd"]
+[ext_resource type="AudioStream" uid="uid://vhvbrmsggeh3" path="res://assets/sons/mort_hindring.wav" id="40_1fym8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xsnud"]
 animations = [{
@@ -235,3 +236,6 @@ pixel_size = 0.021
 sprite_frames = SubResource("SpriteFrames_xsnud")
 animation = &"walk_profil2"
 autoplay = ""
+
+[node name="DeathSound" parent="." index="2" unique_id=1192609013]
+stream = ExtResource("40_1fym8")

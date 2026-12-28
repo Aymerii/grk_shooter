@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://w1bl8arbyiyu" path="res://assets/monsters/outleader/face/outleader_walk2.png" id="33_hmnyn"]
 [ext_resource type="Texture2D" uid="uid://ftw6mts20q77" path="res://assets/monsters/outleader/face/outleader_walk3.png" id="34_l3vhl"]
 [ext_resource type="Texture2D" uid="uid://sbyewwr7aj6g" path="res://assets/monsters/outleader/face/outleader_walk4.png" id="35_u8rys"]
+[ext_resource type="AudioStream" uid="uid://c5qjxcgtac80v" path="res://assets/sons/mort_outleader.wav" id="36_qgn0r"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_slvu4"]
 animations = [{
@@ -217,3 +218,6 @@ pixel_size = 0.024
 sprite_frames = SubResource("SpriteFrames_slvu4")
 animation = &"walk_face"
 autoplay = ""
+
+[node name="DeathSound" parent="." index="2" unique_id=1192609013]
+stream = ExtResource("36_qgn0r")

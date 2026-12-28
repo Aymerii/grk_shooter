@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $CanvasLayer/GunBase/AnimatedSprite2D
 @onready var ray_cast_3d: RayCast3D = $Camera3D/RayCast3D
-@onready var shoot_sound: AudioStreamPlayer = $ShootSound
+@onready var shoot_sound: AudioStreamPlayer = $Sons/ShootSound
 
 #PARAMETRE PERSO
 var hp = 50
@@ -14,9 +14,9 @@ var vitesse_marche = 5.0
 var gravity = 14.0
 
 var armes = {
-	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50, "idle": "idle","shoot": "shoot"},
-	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10, "idle": "shotgun_idle","shoot": "shotgun_shoot"},
-	"mitraillette" : {"damage": 15,"portee": 12.0, "ammo": 0, "idle": "mitra_idle","shoot": "mitra_shoot"},
+	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50, "idle": "idle","shoot": "shoot", "son": preload("res://assets/sons/tir_pistolet.wav")},
+	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10, "idle": "shotgun_idle","shoot": "shotgun_shoot","son": preload("res://assets/sons/tir_shotgun.wav")},
+	"mitraillette" : {"damage": 15,"portee": 12.0, "ammo": 0, "idle": "mitra_idle","shoot": "mitra_shoot","son": preload("res://assets/sons/tir_pistolet.wav")},
 }
 var arme = armes["glock"]
 
@@ -126,6 +126,7 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 	if dead:
 		return
 	else:	
+		$Sons/HitSound.play()
 		if shield >= enemy.damage:
 			shield -= enemy.damage
 		else:
@@ -134,6 +135,7 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 			
 		if hp <= 0:
 			dead = true
+			$Sons/DeathSound.play()
 			$CanvasLayer/BlocPV/Valeur.text = "0"
 			$CanvasLayer/DeathScreen.show()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -143,3 +145,4 @@ func changer_arme(nom):
 		return
 	arme = armes[nom]
 	animated_sprite_2d.play(arme["idle"])
+	shoot_sound.stream = arme["son"]

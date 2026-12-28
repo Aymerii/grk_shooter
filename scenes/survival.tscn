@@ -11,7 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://45xmlo65rknx" path="res://assets/objets/bouclier_vert.png" id="6_f4jpg"]
 [ext_resource type="Texture2D" uid="uid://vindunf32tgs" path="res://assets/hud/pieces.png" id="6_pldpq"]
 [ext_resource type="Texture2D" uid="uid://d3oqjas3w83ee" path="res://assets/objets/soin_grand.png" id="7_igjum"]
+[ext_resource type="AudioStream" uid="uid://cav4keiqjup6t" path="res://assets/sons/achat_shield.wav" id="8_2kyid"]
 [ext_resource type="Texture2D" uid="uid://drceq1dsvfxao" path="res://assets/objets/mitraillette.png" id="8_f4jpg"]
+[ext_resource type="AudioStream" uid="uid://rp6qpgt66b87" path="res://assets/sons/ramassage.wav" id="10_hq0l6"]
+[ext_resource type="AudioStream" uid="uid://cco28rqsiuw2l" path="res://assets/sons/achat.wav" id="13_2gvfx"]
+[ext_resource type="AudioStream" uid="uid://diooj5emnoqk7" path="res://assets/sons/porte.wav" id="14_mdsp6"]
 
 [sub_resource type="Environment" id="Environment_e5uuo"]
 background_mode = 1
@@ -180,28 +184,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -12)
 [node name="Achat_Munitions" parent="Environment/Achats" unique_id=1518904988 instance=ExtResource("4_sv614")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, 12)
 image = ExtResource("5_igjum")
+son = ExtResource("13_2gvfx")
 
 [node name="Achat_Munitions2" parent="Environment/Achats" unique_id=46023279 instance=ExtResource("4_sv614")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 3)
 image = ExtResource("5_igjum")
+son = ExtResource("13_2gvfx")
 
 [node name="Achat_Shield" parent="Environment/Achats" unique_id=352812739 instance=ExtResource("4_sv614")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, -18)
 type = "shield"
 prix = 150
 image = ExtResource("6_f4jpg")
+son = ExtResource("8_2kyid")
 
 [node name="Achat_Vie" parent="Environment/Achats" unique_id=1782250158 instance=ExtResource("4_sv614")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, -18)
 type = "vie"
 prix = 200
 image = ExtResource("7_igjum")
+son = ExtResource("10_hq0l6")
 
 [node name="Achat_Mitraillette" parent="Environment/Achats" unique_id=1584417457 instance=ExtResource("4_sv614")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 12)
 type = "mitraillette"
 prix = 300
 image = ExtResource("8_f4jpg")
+son = ExtResource("13_2gvfx")
 
 [node name="Player" parent="." unique_id=1115343821 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
@@ -214,7 +223,6 @@ offset_left = 517.0
 offset_top = 110.0
 offset_right = 631.0
 offset_bottom = 152.0
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
@@ -370,6 +378,14 @@ text = "Reprendre"
 [node name="BoutonMenu" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=371463454]
 layout_mode = 2
 text = "Menu principal"
+
+[node name="AchatSound" type="AudioStreamPlayer" parent="." unique_id=1258807652]
+stream = ExtResource("13_2gvfx")
+volume_db = -5.0
+
+[node name="PorteSound" type="AudioStreamPlayer" parent="." unique_id=1233381601]
+stream = ExtResource("14_mdsp6")
+volume_db = -5.0
 
 [connection signal="value_changed" from="HUD_Pause/VBoxContainer/SensiSlider" to="." method="_on_sensi_slider_value_changed"]
 [connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonReprendre" to="." method="_on_bouton_reprendre_pressed"]

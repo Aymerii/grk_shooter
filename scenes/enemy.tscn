@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dielpllihhofp" path="res://scripts/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://b1b0vh7cs74ks" path="res://assets/monsters/ratman/dos/ratman_attack1.png" id="2_2sbpf"]
 [ext_resource type="Texture2D" uid="uid://fv2lmikjtaky" path="res://assets/monsters/ratman/face/ratman_attack1.png" id="2_j0cyh"]
-[ext_resource type="AudioStream" uid="uid://d288572pv8v83" path="res://assets/sons/monster_die.wav" id="3_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://p2kfgmmrmsut" path="res://assets/monsters/ratman/dos/ratman_attack2.png" id="3_78kod"]
 [ext_resource type="Texture2D" uid="uid://cu2ddycwgdapc" path="res://assets/monsters/ratman/face/ratman_attack2.png" id="3_g0wcc"]
 [ext_resource type="Texture2D" uid="uid://2ioglcjlfwej" path="res://assets/monsters/ratman/death/ratman_death1.png" id="4_s1ycm"]
@@ -35,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://ctmmxkmmvyp3r" path="res://assets/monsters/ratman/profil2/ratman_walk2.png" id="32_7w3jn"]
 [ext_resource type="Texture2D" uid="uid://d24vera4qbspr" path="res://assets/monsters/ratman/profil2/ratman_walk3.png" id="33_uiwvf"]
 [ext_resource type="Texture2D" uid="uid://cn5gn3daj1tfp" path="res://assets/monsters/ratman/profil2/ratman_walk4.png" id="34_0pw1s"]
+[ext_resource type="AudioStream" uid="uid://dgmlo7y3f3xjw" path="res://assets/sons/mort_ratman.wav" id="35_2sbpf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 
@@ -219,8 +219,9 @@ animation = &"idle_profil"
 autoplay = "walk_face"
 
 [node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=1192609013]
-stream = ExtResource("3_4ra3w")
-unit_size = 2.0
+stream = ExtResource("35_2sbpf")
+volume_db = -8.0
+unit_size = 8.0
 bus = &"Sfx"
 
 [node name="EyePosition" type="Marker3D" parent="." unique_id=132461457]
