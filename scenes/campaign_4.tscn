@@ -128,97 +128,97 @@ size = Vector3(0.1, 3, 10)
 
 [node name="Sud" type="CSGBox3D" parent="Environment/Murs" unique_id=361199146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 28)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(57, 3, 1)
 
 [node name="Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=165678001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -28)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(57, 3, 1)
 
 [node name="Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=1925752672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 1.5, 0)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 56)
 
 [node name="Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1080548230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, 0)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 56)
 
 [node name="Ext_Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=1760161809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -17)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(35, 3, 1)
 
 [node name="Ext_Sud" type="CSGBox3D" parent="Environment/Murs" unique_id=382138357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 17)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(35, 3, 1)
 
 [node name="Ext_Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1452506763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.5, 0)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 34)
 
 [node name="Ext_Ouest1" type="CSGBox3D" parent="Environment/Murs" unique_id=1359183543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, -15.5)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 3)
 
 [node name="Ext_Ouest2" type="CSGBox3D" parent="Environment/Murs" unique_id=189300565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, 3.5)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 27)
 
 [node name="Depart_Nord1" type="CSGBox3D" parent="Environment/Murs" unique_id=771366685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -6)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(4, 3, 1)
 
 [node name="Depart_Nord2" type="CSGBox3D" parent="Environment/Murs" unique_id=1799565120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -6)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(4, 3, 1)
 
 [node name="Depart_Sud" type="CSGBox3D" parent="Environment/Murs" unique_id=1201509039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(13, 3, 1)
 
 [node name="Depart_Est" type="CSGBox3D" parent="Environment/Murs" unique_id=2068415335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 0)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 12)
 
 [node name="Depart_Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=1533510818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 0)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 12)
 
 [node name="Bloque1" type="CSGBox3D" parent="Environment/Murs" unique_id=1981812667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, -11.5)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(1, 3, 12)
 
 [node name="Bloque2" type="CSGBox3D" parent="Environment/Murs" unique_id=1080107003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 1.5, -17)
-material_overlay = ExtResource("5_ynv1x")
+material_override = ExtResource("5_ynv1x")
 use_collision = true
 size = Vector3(11, 3, 1)
 
