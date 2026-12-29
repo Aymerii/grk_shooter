@@ -80,7 +80,7 @@ anchor_bottom = 0.5
 offset_left = -84.0
 offset_top = 6.0
 offset_right = 84.0
-offset_bottom = 156.0
+offset_bottom = 209.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 9
@@ -100,6 +100,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_6oexe")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vs4sh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vs4sh")
 text = "CAMPAGNE"
+
+[node name="ButtonCredits" type="Button" parent="VBoxContainer" unique_id=1640874816]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6oexe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vs4sh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vs4sh")
+text = "CREDITS"
 
 [node name="ButtonExit" type="Button" parent="VBoxContainer" unique_id=1533459910]
 layout_mode = 2
@@ -135,6 +143,73 @@ stretch_mode = 5
 stream = ExtResource("5_8ln24")
 autoplay = true
 
+[node name="Credits" type="ColorRect" parent="." unique_id=537418132]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.03137255, 0.039215688, 1)
+
+[node name="Titre" type="Label" parent="Credits" unique_id=111374407]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 1152.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 36
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Texte" type="Label" parent="Credits" unique_id=341726921]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 110.0
+offset_right = 1092.0
+offset_bottom = 540.0
+theme_override_constants/line_spacing = 6
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 11
+text = "ENNEMIS
+Nmn (CC0) - opengameart.org
+Monster Rat-man : opengameart.org/node/117485
+Monster mutant : opengameart.org/content/monster-mutant-for-fps-game
+Monster Mutant Leader : opengameart.org/content/monster-mutant-leader-for-fps-game
+
+ARMES
+Retro FPS weapon Pack, Ivan Angel Medina - imed-55.itch.io/retro-fps-weapon-pack
+
+DECORS, OBJETS ET SONS
+Freedoom, Contributors to the Freedoom project (BSD) - github.com/freedoom/freedoom
+
+MUSIQUES (CC0)
+Loading screen loop, Brandon Morris - opengameart.org/content/loading-screen-loop
+Doom - Byte Sized OST, Chloe Wolfe - opengameart.org/content/doom-byte-sized-ost
+Boss Battle 2, nene - opengameart.org/node/84428
+
+ICONES (CC BY 3.0) - game-icons.net
+Skoll (coeur), Sbed (bouclier, croix, crane), Delapouite (balles, pieces)
+
+POLICE
+Press Start 2P, CodeMan38 (OFL) - fonts.google.com/specimen/Press+Start+2P"
+
+[node name="ButtonRetour" type="Button" parent="Credits" unique_id=329887670]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 570.0
+offset_right = 628.0
+offset_bottom = 614.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6oexe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vs4sh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vs4sh")
+text = "RETOUR"
+
 [connection signal="pressed" from="VBoxContainer/ButtonSurvival" to="." method="_on_button_survival_pressed"]
 [connection signal="pressed" from="VBoxContainer/ButtonCampaign" to="." method="_on_button_campaign_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonCredits" to="." method="_on_button_credits_pressed"]
 [connection signal="pressed" from="VBoxContainer/ButtonExit" to="." method="_on_button_exit_pressed"]
+[connection signal="pressed" from="Credits/ButtonRetour" to="." method="_on_button_retour_pressed"]

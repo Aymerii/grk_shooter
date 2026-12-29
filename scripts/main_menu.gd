@@ -11,3 +11,9 @@ func _on_button_campaign_pressed() -> void:
 
 func _on_button_exit_pressed() -> void:
 	get_tree().quit()
+	
+func _on_button_credits_pressed() -> void:
+	$Credits.show()
+
+func _on_button_retour_pressed() -> void:
+	$Credits.hide()
