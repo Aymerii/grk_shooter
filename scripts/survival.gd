@@ -11,15 +11,14 @@ const tscn_outleader = preload("res://scenes/outleader.tscn")
 #PARAMETRE JEU
 var nbr_enemyMax = 3
 var nbr_enemy = 3
-var vague_num = 1
+var vague_num = 0
 var argent = 0
 var salles = []
 var chrono
 
 func _ready() -> void:
-	get_tree().call_group("cercle", "hide")
 	salles.append($Environment/SpawnPoints/Place)
-	vague_enemy(nbr_enemyMax) #vague 1
+	vague_suivante() #vague 1
 	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
 	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
 	

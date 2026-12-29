@@ -26,12 +26,13 @@ static var MOUSE_SENS = 0.1
 #ON/OFF
 var can_shoot = true
 var dead = false
+var temps_rouge = 0.0
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	animated_sprite_2d.animation_finished.connect(shoot_anim_done) #je lie la func shoot anim done avec l'animation qui se finis call automatique
 	$CanvasLayer/DeathScreen/Panel/Button.button_up.connect(restart)
-
+	$CanvasLayer/DeathScreen/Panel/ButtonMenu.button_up.connect(retour_menu)
 func _input(event):
 	if dead:
 		return
@@ -61,7 +62,8 @@ func _process(delta):
 	$CanvasLayer/BlocBalles/Valeur.text = str(arme["ammo"])
 	$CanvasLayer/BlocPV/Valeur.text = str(hp)
 	$CanvasLayer/BlocShield/Valeur.text = str(shield)
-	$CanvasLayer/BordsRouges.visible = hp <= 15
+	temps_rouge -= delta
+	$CanvasLayer/BordsRouges.visible = hp <= 15 or temps_rouge > 0
 	
 	var trop_loin = false
 	if ray_cast_3d.get_collider() != null and ray_cast_3d.get_collider().is_in_group("enemy"):
@@ -104,6 +106,9 @@ func _physics_process(delta):
 func restart():
 	get_tree().reload_current_scene()
 	
+func retour_menu():
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	
 func shoot():
 	if !can_shoot or arme["ammo"] <= 0:
 		return
@@ -127,6 +132,7 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 		return
 	else:	
 		$Sons/HitSound.play()
+		temps_rouge = 0.15
 		if shield >= enemy.damage:
 			shield -= enemy.damage
 		else:

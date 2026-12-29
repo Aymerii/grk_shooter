@@ -137,6 +137,42 @@ border_width_bottom = 90
 border_color = Color(0.78431374, 0, 0, 0.6)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.05882353, 0.05882353, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+
 [node name="Player" type="CharacterBody3D" unique_id=1422797493 groups=["player"]]
 process_mode = 1
 collision_layer = 2
@@ -182,65 +218,6 @@ animation = &"mitra_shoot"
 autoplay = "idle"
 frame = 2
 frame_progress = 0.8868268
-
-[node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=832562150]
-visible = false
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="CanvasLayer/DeathScreen" unique_id=1301363667]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -105.0
-offset_top = -46.0
-offset_right = 105.0
-offset_bottom = 46.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="CanvasLayer/DeathScreen/Panel" unique_id=1616994506]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -39.0
-offset_right = 38.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Tu es mort"
-
-[node name="Button" type="Button" parent="CanvasLayer/DeathScreen/Panel" unique_id=1375561727]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -38.0
-offset_right = 33.0
-offset_bottom = -7.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Recommencer"
 
 [node name="BlocPV" type="Panel" parent="CanvasLayer" unique_id=975442501]
 anchors_preset = 2
@@ -415,6 +392,70 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldpq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer/BordsRouges" unique_id=1170298889]
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=832562150]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/DeathScreen" unique_id=1301363667]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -110.0
+offset_right = 230.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5458b")
+
+[node name="Label" type="Label" parent="CanvasLayer/DeathScreen/Panel" unique_id=1616994506]
+layout_mode = 1
+offset_top = 30.0
+offset_right = 460.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_font_sizes/font_size = 20
+text = "Tu es mort"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/DeathScreen/Panel" unique_id=1375561727]
+layout_mode = 1
+offset_left = 110.0
+offset_top = 85.0
+offset_right = 350.0
+offset_bottom = 129.0
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+text = "RECOMMENCER"
+
+[node name="ButtonMenu" type="Button" parent="CanvasLayer/DeathScreen/Panel" unique_id=1059324110]
+layout_mode = 1
+offset_left = 110.0
+offset_top = 145.0
+offset_right = 350.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("16_fulsm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+text = "MENU"
 
 [node name="Sons" type="Node" parent="." unique_id=693102738]
 
