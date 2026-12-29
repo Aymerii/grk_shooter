@@ -7,6 +7,7 @@ extends CharacterBody3D
 #PARAMETRE PERSO
 var hp = 50
 var max_hp = 50
+var max_shield = 50
 var shield = 15
 var a_mitraillette = false
 

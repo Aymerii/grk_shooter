@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://nllvqj2ky1qw"]
+
+[ext_resource type="Texture2D" uid="uid://dc28cs7foq0xv" path="res://assets/decors/porte.png" id="1_tnm81"]
+
+[resource]
+albedo_texture = ExtResource("1_tnm81")
+uv1_scale = Vector3(0.25, 0.333, 0.25)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0

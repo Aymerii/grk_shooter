@@ -87,6 +87,9 @@ func ouvrir_porte(p):
 func acheter(a):
 	if a.type == "vie" and player.hp >= player.max_hp:
 		return
+	if a.type == "shield" and player.shield >= player.max_shield:
+		return
+		
 	argent -= a.prix
 	$AchatSound.stream = a.son
 	$AchatSound.play()
@@ -96,8 +99,12 @@ func acheter(a):
 		player.armes["glock"]["ammo"] += 30
 		if player.a_mitraillette:
 			player.armes["mitraillette"]["ammo"] += 60
+		
 	if a.type == "shield":
 		player.shield += 15
+		if player.shield > player.max_shield:
+			player.shield = player.max_shield
+			
 	if a.type == "vie":
 		player.hp += 25
 		if player.hp > player.max_hp:
