@@ -103,6 +103,13 @@ func _physics_process(delta):
 		#ralentissement progressif 
 		velocity.x = move_toward(velocity.x, 0, 0.5 )
 		velocity.z = move_toward(velocity.z, 0, 0.5)
+		
+	#ARME QUI BOUGE
+	if direction:
+		$AnimationPlayer.play("marche")
+	else:
+		$AnimationPlayer.play("RESET")
+	$AnimationPlayer.speed_scale = vitesse / vitesse_marche
 	
 	#JUMP
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -153,6 +160,7 @@ func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 			
 		if hp <= 0:
 			dead = true
+			$AnimationPlayer.stop()
 			$Sons/DeathSound.play()
 			$CanvasLayer/BlocPV/Valeur.text = "0"
 			$CanvasLayer/DeathScreen.show()

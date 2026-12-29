@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://v4kjviw2qes7" path="res://assets/decors/labo_mur.tres" id="5_kfwuh"]
 [ext_resource type="Material" uid="uid://hdrpisf2n5e" path="res://assets/decors/labo_sol.tres" id="6_0fjif"]
 [ext_resource type="Texture2D" uid="uid://d3oqjas3w83ee" path="res://assets/objets/soin_grand.png" id="6_fe5oe"]
+[ext_resource type="Texture2D" uid="uid://cgm7wflkjcd0d" path="res://assets/decors/exit.png" id="7_0fjif"]
 [ext_resource type="Texture2D" uid="uid://45xmlo65rknx" path="res://assets/objets/bouclier_vert.png" id="7_remtd"]
 [ext_resource type="Texture2D" uid="uid://7cs3xg6c5n3l" path="res://assets/objets/boule_violette.png" id="8_3uyc5"]
 [ext_resource type="Texture2D" uid="uid://dqpbk1sof03bj" path="res://assets/hud/crane.png" id="13_aae4f"]
@@ -322,6 +323,12 @@ shape = SubResource("BoxShape3D_sn0t7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -35)
 material_override = ExtResource("6_0fjif")
 size = Vector3(8, 0.02, 6)
+
+[node name="PanneauExit" type="Sprite3D" parent="Environment/Sortie" unique_id=2087089174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -37.4)
+pixel_size = 0.08
+texture_filter = 0
+texture = ExtResource("7_0fjif")
 
 [node name="Couloir Est 1" type="Node3D" parent="Environment" unique_id=584017790]
 

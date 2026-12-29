@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://xhx1nslbtjnb" path="res://assets/decors/labo_caisse.tres" id="4_e628g"]
 [ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="4_shmr6"]
 [ext_resource type="Texture2D" uid="uid://bckawob4uehxl" path="res://assets/objets/cartouches_grand.png" id="4_vcr1m"]
+[ext_resource type="Texture2D" uid="uid://cgm7wflkjcd0d" path="res://assets/decors/exit.png" id="5_1vygt"]
 [ext_resource type="PackedScene" uid="uid://cnhw1d2jate20" path="res://scenes/hindring.tscn" id="5_g7i5k"]
 [ext_resource type="Texture2D" uid="uid://7cs3xg6c5n3l" path="res://assets/objets/boule_violette.png" id="5_r1c8m"]
 [ext_resource type="PackedScene" uid="uid://dqj1563wkpedw" path="res://scenes/enemy.tscn" id="6_j6ydg"]
@@ -141,6 +142,12 @@ size = Vector3(7, 0.02, 11)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.45, 1.5, -24)
 material_override = ExtResource("4_1vygt")
 size = Vector3(0.1, 3, 11)
+
+[node name="PanneauExit" type="Sprite3D" parent="Environment/Sortie" unique_id=742090051]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.3, 2, -24)
+pixel_size = 0.08
+texture_filter = 0
+texture = ExtResource("5_1vygt")
 
 [node name="Murs" type="Node3D" parent="Environment" unique_id=1481932113]
 
