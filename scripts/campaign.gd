@@ -1,7 +1,5 @@
 extends Node3D
 
-@onready var player : CharacterBody3D = get_tree().get_first_node_in_group("player")
-
 @export var niveau_suivant = "res://scenes/main_menu.tscn"
 
 #var remis à zero à chaque lvl
@@ -24,9 +22,6 @@ func _ready() -> void:
 		total_pris = 0
 		total_objets = 0
 	
-	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
-	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
-	
 	var ennemis = get_tree().get_nodes_in_group("enemy")
 	nb_total = ennemis.size()
 	for e in ennemis:
@@ -40,11 +35,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$HUD_InGame/BlocEnnemis/Valeur.text = str(nb_tues)+ "/" + str(nb_total)
 	$HUD_InGame/BlocBoules/Valeur.text = str(objets_pris)+ "/" + str(objets_total)
-	
-	if Input.is_action_just_pressed("exit"):
-		get_tree().paused = true
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		$HUD_Pause.visible = true
 
 func ennemi_mort():
 	nb_tues += 1	
@@ -57,30 +47,17 @@ func _on_fin_niveau_body_entered(body: Node3D) -> void:
 		get_tree().paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		var pourcent = nb_tues * 100 / nb_total
-		$HUD_FinNiveau/VBoxContainer/EnnemisLabel.text = "Ennemis : " + str(nb_tues) + " / " + str(nb_total) + "  " + str(pourcent) + " %"
-		$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text = "Objets : " + str(objets_pris) + " / " + str(objets_total)
+		$HUD_FinNiveau/VBoxContainer/EnnemisLabel.text = "ENNEMIS : " + str(nb_tues) + " / " + str(nb_total) + "  " + str(pourcent) + " %"
+		$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text = "BOULES : " + str(objets_pris) + " / " + str(objets_total)
 		total_tues += nb_tues
 		total_ennemis += nb_total
 		total_pris += objets_pris
 		total_objets += objets_total
 		if niveau_suivant == "res://scenes/main_menu.tscn":
-			$HUD_FinNiveau/VBoxContainer/TitreLabel.text = "CAMPAGNE TERMINÉE"
-			$HUD_FinNiveau/VBoxContainer/ObjetsLabel.text += "\n\nTOTAL\nEnnemis : " + str(total_tues) + " / " + str(total_ennemis) + "\nObjets : " + str(total_pris) + " / " + str(total_objets)
+			$HUD_FinNiveau/VBoxContainer/TitreLabel.text = "CAMPAGNE FINIE"
+			$HUD_FinNiveau/VBoxContainer/TotalLabel.text = "TOTAL\n\nENNEMIS : " + str(total_tues)+ " / " + str(total_ennemis) + "\n\nBOULES : " + str(total_pris) + " / " + str(total_objets)
 		$HUD_FinNiveau.visible = true
 
 func _on_bouton_suivant_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(niveau_suivant)
-
-func _on_bouton_reprendre_pressed() -> void:
-	$HUD_Pause.visible = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().paused = false
-
-func _on_bouton_menu_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-
-func _on_sensi_slider_value_changed(value: float) -> void:
-	player.MOUSE_SENS = value
-	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(value)

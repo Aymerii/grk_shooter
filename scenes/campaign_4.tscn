@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="12_ynv1x"]
 [ext_resource type="Texture2D" uid="uid://dqpbk1sof03bj" path="res://assets/hud/crane.png" id="14_ur2k0"]
 [ext_resource type="FontFile" uid="uid://c32mh7154gddd" path="res://assets/hud/PressStart2P-Regular.ttf" id="15_ckmcu"]
+[ext_resource type="AudioStream" uid="uid://d0mpt0xbneekp" path="res://assets/musiques/campagne.mp3" id="16_ckmcu"]
 
 [sub_resource type="Environment" id="Environment_riqys"]
 background_mode = 1
@@ -47,6 +48,42 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckmcu"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.05882353, 0.05882353, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2wyl"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbymd"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.47058824, 0.11764706, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
 
 [node name="Campaign_4" type="Node3D" unique_id=625404989]
 script = ExtResource("1_51h8v")
@@ -397,93 +434,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -23)
 mode_jeu = "campagne"
 zone = NodePath("../../Environment/Zones/Zone_Ext_N")
 
-[node name="HUD_FinNiveau" type="CanvasLayer" parent="." unique_id=973548870]
-process_mode = 3
-visible = false
-
-[node name="Fond" type="ColorRect" parent="HUD_FinNiveau" unique_id=1145225747]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7058824)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD_FinNiveau" unique_id=36384515]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -44.5
-offset_right = 20.0
-offset_bottom = 44.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TitreLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=1656611920]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "NIVEAU TERMINÉ"
-
-[node name="EnnemisLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=1346798711]
-layout_mode = 2
-
-[node name="ObjetsLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=222229930]
-layout_mode = 2
-
-[node name="BoutonSuivant" type="Button" parent="HUD_FinNiveau/VBoxContainer" unique_id=57453999]
-layout_mode = 2
-text = "Menu principal"
-
-[node name="HUD_Pause" type="CanvasLayer" parent="." unique_id=970951476]
-process_mode = 3
-visible = false
-
-[node name="Fond" type="ColorRect" parent="HUD_Pause" unique_id=538294065]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7058824)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD_Pause" unique_id=1089339113]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -62.5
-offset_top = -46.5
-offset_right = 62.5
-offset_bottom = 46.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TitreLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=1074188667]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "PAUSE"
-
-[node name="SensiLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=1862971112]
-layout_mode = 2
-
-[node name="SensiSlider" type="HSlider" parent="HUD_Pause/VBoxContainer" unique_id=1124491000]
-layout_mode = 2
-max_value = 0.2
-step = 0.01
-value = 0.05
-
-[node name="BoutonReprendre" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=13708870]
-layout_mode = 2
-text = "Reprendre"
-
-[node name="BoutonMenu" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=905920445]
-layout_mode = 2
-text = "Menu principal"
-
 [node name="HUD_InGame" type="CanvasLayer" parent="." unique_id=605071333]
 
 [node name="BlocEnnemis" type="Panel" parent="HUD_InGame" unique_id=79620812]
@@ -573,8 +523,72 @@ theme_override_fonts/font = ExtResource("15_ckmcu")
 theme_override_font_sizes/font_size = 10
 text = "BOULES"
 
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1473488514]
+stream = ExtResource("16_ckmcu")
+volume_db = -22.0
+autoplay = true
+
+[node name="HUD_FinNiveau" type="CanvasLayer" parent="." unique_id=227594167]
+process_mode = 3
+visible = false
+
+[node name="Fond" type="ColorRect" parent="HUD_FinNiveau" unique_id=437994704]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD_FinNiveau" unique_id=230472636]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -44.5
+offset_right = 20.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="TitreLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=2061329646]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.92156863, 0.23529412, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("15_ckmcu")
+theme_override_font_sizes/font_size = 36
+text = "NIVEAU FINI"
+horizontal_alignment = 1
+
+[node name="EnnemisLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=799725577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.37254903, 0.8156863, 0.40784314, 1)
+theme_override_fonts/font = ExtResource("15_ckmcu")
+horizontal_alignment = 1
+
+[node name="ObjetsLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=1381732217]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78039217, 0.49019608, 1, 1)
+theme_override_fonts/font = ExtResource("15_ckmcu")
+horizontal_alignment = 1
+
+[node name="TotalLabel" type="Label" parent="HUD_FinNiveau/VBoxContainer" unique_id=124418412]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8039216, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("15_ckmcu")
+horizontal_alignment = 1
+
+[node name="BoutonSuivant" type="Button" parent="HUD_FinNiveau/VBoxContainer" unique_id=1247638441]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("15_ckmcu")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ckmcu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d2wyl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hbymd")
+text = "MENU"
+
 [connection signal="body_entered" from="Environment/Sortie/FinNiveau" to="." method="_on_fin_niveau_body_entered"]
 [connection signal="pressed" from="HUD_FinNiveau/VBoxContainer/BoutonSuivant" to="." method="_on_bouton_suivant_pressed"]
-[connection signal="value_changed" from="HUD_Pause/VBoxContainer/SensiSlider" to="." method="_on_sensi_slider_value_changed"]
-[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonReprendre" to="." method="_on_bouton_reprendre_pressed"]
-[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonMenu" to="." method="_on_bouton_menu_pressed"]

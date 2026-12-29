@@ -42,6 +42,7 @@ func _ready() -> void:
 		etat = "patrouille"
 	
 func _physics_process(delta: float) -> void:
+	$Label3D.visible = player.etats_visibles
 	if dead:
 		return
 

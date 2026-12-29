@@ -19,8 +19,7 @@ var chrono
 func _ready() -> void:
 	salles.append($Environment/SpawnPoints/Place)
 	vague_suivante() #vague 1
-	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(player.MOUSE_SENS)
-	$HUD_Pause/VBoxContainer/SensiSlider.value = player.MOUSE_SENS
+	player.get_node("HUD_Pause/VBoxContainer/BoutonEtats").hide()
 	
 func _process(delta: float) -> void:
 	$HUD_InGame/BlocEnnemis/Valeur.text = str(nbr_enemy)
@@ -45,11 +44,6 @@ func _process(delta: float) -> void:
 			$HUD_InGame/ActionLabel.text = "E : " + a.type + " (" + str(a.prix)+ ")"
 			if Input.is_action_just_pressed("interagir") and argent >= a.prix:
 				acheter(a)
-	
-	if Input.is_action_just_pressed("exit"):
-		get_tree().paused = true
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		$HUD_Pause.visible = true
 	
 func vague_enemy(x):
 	for i in range(x):
@@ -80,19 +74,6 @@ func vague_suivante():
 	wave_label.visible = false
 	get_tree().call_group("cercle", "hide")
 	vague_enemy(nbr_enemyMax)
-
-func _on_bouton_reprendre_pressed() -> void:
-	$HUD_Pause.visible = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().paused = false
-
-func _on_bouton_menu_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-	
-func _on_sensi_slider_value_changed(value: float) -> void:
-	player.MOUSE_SENS = value
-	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : " + str(value)
 	
 func ouvrir_porte(p):
 	$PorteSound.play()

@@ -22,6 +22,7 @@ var arme = armes["glock"]
 
 #PARAMETRE CONFIG JEU
 static var MOUSE_SENS = 0.1
+static var etats_visibles = true
 
 #ON/OFF
 var can_shoot = true
@@ -33,6 +34,10 @@ func _ready():
 	animated_sprite_2d.animation_finished.connect(shoot_anim_done) #je lie la func shoot anim done avec l'animation qui se finis call automatique
 	$CanvasLayer/DeathScreen/Panel/Button.button_up.connect(restart)
 	$CanvasLayer/DeathScreen/Panel/ButtonMenu.button_up.connect(retour_menu)
+	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : %.2f" % MOUSE_SENS
+	$HUD_Pause/VBoxContainer/SensiSlider.value = MOUSE_SENS
+	texte_etats()
+	
 func _input(event):
 	if dead:
 		return
@@ -45,6 +50,11 @@ func _input(event):
 func _process(delta):	
 	if dead:
 		return	
+		
+	if Input.is_action_just_pressed("exit"):
+		get_tree().paused = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		$HUD_Pause.visible = true
 		
 	#SHOOT	
 	if Input.is_action_just_pressed("shoot"):
@@ -107,6 +117,7 @@ func restart():
 	get_tree().reload_current_scene()
 	
 func retour_menu():
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	
 func shoot():
@@ -152,3 +163,22 @@ func changer_arme(nom):
 	arme = armes[nom]
 	animated_sprite_2d.play(arme["idle"])
 	shoot_sound.stream = arme["son"]
+
+func _on_bouton_reprendre_pressed():
+	$HUD_Pause.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	get_tree().paused = false
+
+func _on_sensi_slider_value_changed(value):
+	MOUSE_SENS = value
+	$HUD_Pause/VBoxContainer/SensiLabel.text = "Sensibilité : %.2f" % value
+	
+func _on_bouton_etats_pressed():
+	etats_visibles = !etats_visibles
+	texte_etats()
+
+func texte_etats():
+	if etats_visibles:
+		$HUD_Pause/VBoxContainer/BoutonEtats.text = "ETATS : ON"
+	else:
+		$HUD_Pause/VBoxContainer/BoutonEtats.text = "ETATS : OFF"

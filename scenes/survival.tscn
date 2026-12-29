@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://rp6qpgt66b87" path="res://assets/sons/ramassage.wav" id="10_hq0l6"]
 [ext_resource type="AudioStream" uid="uid://cco28rqsiuw2l" path="res://assets/sons/achat.wav" id="13_2gvfx"]
 [ext_resource type="AudioStream" uid="uid://diooj5emnoqk7" path="res://assets/sons/porte.wav" id="14_mdsp6"]
+[ext_resource type="AudioStream" uid="uid://djc2ll2dyvtsk" path="res://assets/musiques/survie.mp3" id="17_hq0l6"]
 
 [sub_resource type="Environment" id="Environment_e5uuo"]
 background_mode = 1
@@ -403,53 +404,6 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_764je")
 text = "E : ouvrir (1000)"
 
-[node name="HUD_Pause" type="CanvasLayer" parent="." unique_id=476591546]
-process_mode = 3
-visible = false
-
-[node name="Fond" type="ColorRect" parent="HUD_Pause" unique_id=1061927679]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7058824)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD_Pause" unique_id=944587714]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -62.5
-offset_top = -46.5
-offset_right = 62.5
-offset_bottom = 46.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TitreLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=244665640]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "PAUSE"
-
-[node name="SensiLabel" type="Label" parent="HUD_Pause/VBoxContainer" unique_id=1956229860]
-layout_mode = 2
-
-[node name="SensiSlider" type="HSlider" parent="HUD_Pause/VBoxContainer" unique_id=1431889879]
-layout_mode = 2
-max_value = 0.2
-step = 0.01
-value = 0.05
-
-[node name="BoutonReprendre" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=194432575]
-layout_mode = 2
-text = "Reprendre"
-
-[node name="BoutonMenu" type="Button" parent="HUD_Pause/VBoxContainer" unique_id=371463454]
-layout_mode = 2
-text = "Menu principal"
-
 [node name="AchatSound" type="AudioStreamPlayer" parent="." unique_id=1258807652]
 stream = ExtResource("13_2gvfx")
 volume_db = -5.0
@@ -458,6 +412,7 @@ volume_db = -5.0
 stream = ExtResource("14_mdsp6")
 volume_db = -5.0
 
-[connection signal="value_changed" from="HUD_Pause/VBoxContainer/SensiSlider" to="." method="_on_sensi_slider_value_changed"]
-[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonReprendre" to="." method="_on_bouton_reprendre_pressed"]
-[connection signal="pressed" from="HUD_Pause/VBoxContainer/BoutonMenu" to="." method="_on_bouton_menu_pressed"]
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=5871928]
+stream = ExtResource("17_hq0l6")
+volume_db = -14.0
+autoplay = true
