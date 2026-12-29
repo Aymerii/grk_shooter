@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cuv16ibtifgp5"]
+
+[ext_resource type="Texture2D" uid="uid://dciy5ex04amo6" path="res://assets/decors/enfer_mur.png" id="1_qnhfn"]
+
+[resource]
+albedo_texture = ExtResource("1_qnhfn")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

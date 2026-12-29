@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yviec7b5fdm3"]
+
+[ext_resource type="Texture2D" uid="uid://bl6b2kdbl8uiq" path="res://assets/decors/donjon_caisse.png" id="1_drl3x"]
+
+[resource]
+albedo_texture = ExtResource("1_drl3x")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://lis4iyjlw0v7"]
+
+[ext_resource type="Texture2D" uid="uid://b8pxccswi6rrb" path="res://assets/decors/donjon_mur.png" id="1_7ohcf"]
+
+[resource]
+albedo_texture = ExtResource("1_7ohcf")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

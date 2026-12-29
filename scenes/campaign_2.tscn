@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bts3svmtha0aw"]
 
 [ext_resource type="Script" uid="uid://brkl67bvju1wq" path="res://scripts/campaign.gd" id="1_mm6cu"]
-[ext_resource type="Texture2D" uid="uid://b53i7e7xkr4gn" path="res://assets/environment/floor_wood_planks.png" id="2_2ut7t"]
+[ext_resource type="Material" uid="uid://hdrpisf2n5e" path="res://assets/decors/labo_sol.tres" id="2_yu86h"]
 [ext_resource type="PackedScene" uid="uid://x2yi7gnoli48" path="res://scenes/objet.tscn" id="3_2ut7t"]
+[ext_resource type="Material" uid="uid://v4kjviw2qes7" path="res://assets/decors/labo_mur.tres" id="3_58a6p"]
+[ext_resource type="Material" uid="uid://cbtruyutqq5uk" path="res://assets/decors/donjon_sol.tres" id="3_e628g"]
 [ext_resource type="PackedScene" uid="uid://7jxb32lyg5ol" path="res://scenes/player.tscn" id="3_k8nkr"]
+[ext_resource type="Material" uid="uid://lis4iyjlw0v7" path="res://assets/decors/donjon_mur.tres" id="4_1vygt"]
+[ext_resource type="Material" uid="uid://xhx1nslbtjnb" path="res://assets/decors/labo_caisse.tres" id="4_e628g"]
 [ext_resource type="PackedScene" uid="uid://hsju36vfpus7" path="res://scenes/outleader.tscn" id="4_shmr6"]
 [ext_resource type="Texture2D" uid="uid://bckawob4uehxl" path="res://assets/objets/cartouches_grand.png" id="4_vcr1m"]
 [ext_resource type="PackedScene" uid="uid://cnhw1d2jate20" path="res://scenes/hindring.tscn" id="5_g7i5k"]
@@ -18,7 +22,10 @@
 
 [sub_resource type="Environment" id="Environment_riqys"]
 background_mode = 1
-background_color = Color(0.69135684, 0.6913568, 0.69135684, 1)
+background_color = Color(0.08627451, 0.1254902, 0.18039216, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8156863, 0.8627451, 0.9411765, 1)
+ambient_light_energy = 0.55
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bhunq"]
 size = Vector3(39, 3, 23)
@@ -28,11 +35,6 @@ size = Vector3(39, 3, 11)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6f8o3"]
 size = Vector3(39, 3, 11)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8c0w4"]
-albedo_texture = ExtResource("2_2ut7t")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sn0t7"]
 size = Vector3(7, 3, 5.5)
@@ -89,7 +91,7 @@ niveau_suivant = "res://scenes/campaign_3.tscn"
 environment = SubResource("Environment_riqys")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=488679514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 224.15907, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 35, 0)
 
 [node name="Environment" type="Node3D" parent="." unique_id=1885929912]
 
@@ -116,7 +118,7 @@ shape = SubResource("BoxShape3D_6f8o3")
 
 [node name="Sol" type="CSGBox3D" parent="Environment" unique_id=19926116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = SubResource("StandardMaterial3D_8c0w4")
+material_override = ExtResource("2_yu86h")
 use_collision = true
 size = Vector3(80, 1, 80)
 
@@ -129,75 +131,99 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -24)
 shape = SubResource("BoxShape3D_sn0t7")
 
+[node name="SolSortie" type="CSGBox3D" parent="Environment/Sortie" unique_id=1985639718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.01, -24)
+material_override = ExtResource("3_e628g")
+size = Vector3(7, 0.02, 11)
+
+[node name="MurSortie" type="CSGBox3D" parent="Environment/Sortie" unique_id=1167790349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.45, 1.5, -24)
+material_override = ExtResource("4_1vygt")
+size = Vector3(0.1, 3, 11)
+
 [node name="Murs" type="Node3D" parent="Environment" unique_id=1481932113]
 
 [node name="Sud" type="CSGBox3D" parent="Environment/Murs" unique_id=361199146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 30)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(41, 3, 1)
 
 [node name="Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=1526394294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -30)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(41, 3, 1)
 
 [node name="Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=2140419055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.5, 0)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(1, 3, 60)
 
 [node name="Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1551661579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.5, 0)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(1, 3, 60)
 
 [node name="Depart_Ouest" type="CSGBox3D" parent="Environment/Murs" unique_id=1533074001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 24)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(1, 3, 12)
 
 [node name="Depart_Est" type="CSGBox3D" parent="Environment/Murs" unique_id=1238035356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 24)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(1, 3, 12)
 
 [node name="Hall_Sud1" type="CSGBox3D" parent="Environment/Murs" unique_id=1849548423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.5, 18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(4, 3, 1)
 
 [node name="Hall_Sud2" type="CSGBox3D" parent="Environment/Murs" unique_id=530245961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(10, 3, 1)
 
 [node name="Hall_Sud3" type="CSGBox3D" parent="Environment/Murs" unique_id=1995517099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(10, 3, 1)
 
 [node name="Hall_Sud4" type="CSGBox3D" parent="Environment/Murs" unique_id=1779437346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.5, 18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(4, 3, 1)
 
 [node name="Hall_Nord" type="CSGBox3D" parent="Environment/Murs" unique_id=290939873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, -6)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(6, 3, 1)
 
 [node name="Hall_Nord2" type="CSGBox3D" parent="Environment/Murs" unique_id=632567619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -6)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(30, 3, 1)
 
 [node name="Quai_Sud1" type="CSGBox3D" parent="Environment/Murs" unique_id=1307432731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(30, 3, 1)
 
 [node name="Quai_Sud2" type="CSGBox3D" parent="Environment/Murs" unique_id=1037482545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.5, -18)
+material_override = ExtResource("3_58a6p")
 use_collision = true
 size = Vector3(6, 3, 1)
 
@@ -205,26 +231,31 @@ size = Vector3(6, 3, 1)
 
 [node name="Caisse1" type="CSGBox3D" parent="Environment/Caisses" unique_id=347650386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.5, 10)
+material_override = ExtResource("4_e628g")
 use_collision = true
 size = Vector3(3, 3, 3)
 
 [node name="Caisse2" type="CSGBox3D" parent="Environment/Caisses" unique_id=36761867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 11)
+material_override = ExtResource("4_e628g")
 use_collision = true
 size = Vector3(3, 3, 3)
 
 [node name="Caisse3" type="CSGBox3D" parent="Environment/Caisses" unique_id=677063872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3)
+material_override = ExtResource("4_e628g")
 use_collision = true
 size = Vector3(4, 3, 4)
 
 [node name="Caisse4" type="CSGBox3D" parent="Environment/Caisses" unique_id=503936998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.5, 3)
+material_override = ExtResource("4_e628g")
 use_collision = true
 size = Vector3(3, 3, 3)
 
 [node name="Caisse5" type="CSGBox3D" parent="Environment/Caisses" unique_id=1318903303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.5, 2)
+material_override = ExtResource("4_e628g")
 use_collision = true
 size = Vector3(3, 3, 3)
 

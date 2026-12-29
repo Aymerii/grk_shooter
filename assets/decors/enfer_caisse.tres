@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b04dmu2b11jvd"]
+
+[ext_resource type="Texture2D" uid="uid://dduvjdofue0fp" path="res://assets/decors/enfer_caisse.png" id="1_amp73"]
+
+[resource]
+albedo_texture = ExtResource("1_amp73")
+uv1_scale = Vector3(0.667, 0.667, 0.667)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0

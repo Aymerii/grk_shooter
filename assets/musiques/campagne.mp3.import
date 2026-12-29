@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/campagne.mp3-56bf6205f74fd056bc3ff01790b0c57c
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

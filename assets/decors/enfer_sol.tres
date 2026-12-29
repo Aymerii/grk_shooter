@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b88mgaggoue28"]
+
+[ext_resource type="Texture2D" uid="uid://qqejnej1dpf6" path="res://assets/decors/enfer_sol.png" id="1_edvgs"]
+
+[resource]
+albedo_texture = ExtResource("1_edvgs")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

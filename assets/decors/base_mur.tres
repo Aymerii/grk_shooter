@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c10oa61jxm6rd"]
+
+[ext_resource type="Texture2D" uid="uid://bah1w1pty0yyq" path="res://assets/decors/base_mur.png" id="1_upr2y"]
+
+[resource]
+albedo_texture = ExtResource("1_upr2y")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0

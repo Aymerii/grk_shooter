@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://v4kjviw2qes7"]
+
+[ext_resource type="Texture2D" uid="uid://c0jknssx1cpfg" path="res://assets/decors/labo_mur.png" id="1_ck4ek"]
+
+[resource]
+albedo_texture = ExtResource("1_ck4ek")
+uv1_scale = Vector3(0.333, 0.333, 0.333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
