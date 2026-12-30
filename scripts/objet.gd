@@ -18,6 +18,8 @@ func _on_body_entered(body):
 	
 	if type == "soin" and body.hp >= body.max_hp:
 		return	
+	if type == "bouclier" and body.shield >= body.max_shield:
+		return
 	
 	if type == "soin":
 		body.hp += quantite
@@ -25,6 +27,8 @@ func _on_body_entered(body):
 			body.hp = body.max_hp
 	if type == "bouclier":
 		body.shield += quantite
+		if body.shield > body.max_shield:
+			body.shield = body.max_shield
 	if type == "mun_gun":
 		body.armes["glock"]["ammo"] += quantite
 	if type == "mun_pompe":

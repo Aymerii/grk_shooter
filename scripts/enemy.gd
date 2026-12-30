@@ -33,7 +33,7 @@ func _ready() -> void:
 	if mode_jeu == "survie":
 		move_speed = vitesse_poursuite * 0.8
 		if shield == 0:#seul le outleader pourra tirer de loin 
-			attack_range = 2.0
+			attack_range = 1.5
 			hp = 50 #reduction de la vie hindring juste pour le mode survie
 			
 	if mode_jeu == "campagne":
@@ -98,9 +98,11 @@ func _physics_process(delta: float) -> void:
 				if temps_recherche <= 0.0:
 					etat = "retour"
 			
-		#si player n'est plus dans la zone ennemi retour pos_initial
+		#si player n'est plus dans la zone l'ennemi va voir sa derniere position puis rentre
 		if etat == "poursuite" and !zone.overlaps_body(player) and !a_portee:
-			etat = "retour"
+			etat = "recherche"
+			temps_recherche = 1.0
+		
 		if etat == "retour":
 			direction = pos_initial - global_position
 			direction.y = 0.0

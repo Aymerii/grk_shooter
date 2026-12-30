@@ -500,6 +500,7 @@ text = "MENU"
 [node name="ShootSound" type="AudioStreamPlayer" parent="Sons" unique_id=68152965]
 stream = ExtResource("23_4ni07")
 volume_db = -8.0
+max_polyphony = 4
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Sons" unique_id=1686104773]
 stream = ExtResource("24_ke2ow")

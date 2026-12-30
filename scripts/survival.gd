@@ -4,13 +4,13 @@ extends Node3D
 @onready var player : CharacterBody3D = get_tree().get_first_node_in_group("player")
 
 #RECUPERATION NOEUDS
-const tscn_enemy = preload("res://scenes/enemy.tscn")
+const tscn_ratman = preload("res://scenes/enemy.tscn")
 const tscn_hindring = preload("res://scenes/hindring.tscn")
 const tscn_outleader = preload("res://scenes/outleader.tscn")
 
 #PARAMETRE JEU
-var nbr_enemyMax = 3
-var nbr_enemy = 3
+var nbr_ennemis_max = 3
+var nbr_ennemis = 0
 var vague_num = 0
 var argent = 0
 var salles = []
@@ -22,7 +22,7 @@ func _ready() -> void:
 	player.get_node("HUD_Pause/VBoxContainer/BoutonEtats").hide()
 	
 func _process(delta: float) -> void:
-	$HUD_InGame/BlocEnnemis/Valeur.text = str(nbr_enemy)
+	$HUD_InGame/BlocEnnemis/Valeur.text = str(nbr_ennemis)
 	$HUD_InGame/BlocArgent/Valeur.text = str(argent)
 	$HUD_InGame/ActionLabel.visible = false
 	player.get_node("CanvasLayer/DeathScreen/Panel/Label").text = "Mort à la vague " + str(vague_num)
@@ -45,24 +45,23 @@ func _process(delta: float) -> void:
 			if Input.is_action_just_pressed("interagir") and argent >= a.prix:
 				acheter(a)
 	
-func vague_enemy(x):
+func vague_ennemis(x):
 	for i in range(x):
-		var instance_enemy = choisir_ennemi().instantiate()
-		$Environment.add_child(instance_enemy)
-		instance_enemy.global_position = salles[i % salles.size()].get_children().pick_random().global_position
-		instance_enemy.global_position += Vector3(randf_range(-1.4, 1.4),0,randf_range(-1.4, 1.4))
-		instance_enemy.mort.connect(enemy_dead)
+		var ennemi = choisir_ennemi().instantiate()
+		$Environment.add_child(ennemi)
+		ennemi.global_position = salles[i % salles.size()].get_children().pick_random().global_position
+		ennemi.global_position += Vector3(randf_range(-1.4, 1.4),0,randf_range(-1.4, 1.4))
+		ennemi.mort.connect(ennemi_mort)
 		
-func enemy_dead():
-	nbr_enemy -= 1
+func ennemi_mort():
+	nbr_ennemis -= 1
 	argent += 75
 	
-	if nbr_enemy <= 0:
+	if nbr_ennemis <= 0:
 		await get_tree().create_timer(2.0).timeout
 		get_tree().call_group("enemy", "queue_free")
-		if nbr_enemyMax < 30:
-			nbr_enemyMax += 2
-		nbr_enemy = nbr_enemyMax
+		if nbr_ennemis_max < 30:
+			nbr_ennemis_max += 2
 		vague_suivante()
 
 func vague_suivante():
@@ -73,7 +72,8 @@ func vague_suivante():
 	await chrono.timeout
 	wave_label.visible = false
 	get_tree().call_group("cercle", "hide")
-	vague_enemy(nbr_enemyMax)
+	nbr_ennemis = nbr_ennemis_max
+	vague_ennemis(nbr_ennemis_max)
 	
 func ouvrir_porte(p):
 	$PorteSound.play()
@@ -95,10 +95,10 @@ func acheter(a):
 	$AchatSound.play()
 	
 	if a.type == "munitions":
-		player.armes["shotgun"]["ammo"] += 10
-		player.armes["glock"]["ammo"] += 30
+		player.armes["shotgun"]["ammo"] = player.armes["shotgun"]["max"]
+		player.armes["glock"]["ammo"] = player.armes["glock"]["max"]
 		if player.a_mitraillette:
-			player.armes["mitraillette"]["ammo"] += 60
+			player.armes["mitraillette"]["ammo"] = player.armes["mitraillette"]["max"]
 		
 	if a.type == "shield":
 		player.shield += 15
@@ -118,9 +118,9 @@ func acheter(a):
 		
 func choisir_ennemi():
 	if vague_num <= 2:
-		return tscn_enemy
+		return tscn_ratman
 	if vague_num % 5 == 3:
 		return tscn_hindring
 	if randi_range(1, 5) == 1:
 		return tscn_outleader
-	return [tscn_enemy, tscn_hindring].pick_random()
+	return [tscn_ratman, tscn_hindring].pick_random()

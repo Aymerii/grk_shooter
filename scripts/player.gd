@@ -15,9 +15,9 @@ var vitesse_marche = 5.0
 var gravity = 14.0
 
 var armes = {
-	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50, "idle": "idle","shoot": "shoot", "son": preload("res://assets/sons/tir_pistolet.wav")},
-	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10, "idle": "shotgun_idle","shoot": "shotgun_shoot","son": preload("res://assets/sons/tir_shotgun.wav")},
-	"mitraillette" : {"damage": 15,"portee": 12.0, "ammo": 0, "idle": "mitra_idle","shoot": "mitra_shoot","son": preload("res://assets/sons/tir_pistolet.wav")},
+	"glock" : {"damage": 25,"portee": 15.0, "ammo": 50,"max": 60, "idle": "idle","shoot": "shoot", "son": preload("res://assets/sons/tir_pistolet.wav")},
+	"shotgun" : {"damage": 75,"portee": 7.0, "ammo": 10,"max": 20, "idle": "shotgun_idle","shoot": "shotgun_shoot","son": preload("res://assets/sons/tir_shotgun.wav")},
+	"mitraillette" : {"damage": 15,"portee": 12.0, "ammo": 0,"max": 120 ,"idle": "mitra_idle","shoot": "mitra_shoot","son": preload("res://assets/sons/tir_pistolet.wav")},
 }
 var arme = armes["glock"]
 
