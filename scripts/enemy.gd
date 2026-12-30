@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var animated_sprite_3d: AnimatedSprite3D = $AnimatedSprite3D
-@onready var player : CharacterBody3D = get_tree().get_first_node_in_group("player") #recherche dans groupe plus rapide et plus flexible quand l'arbre sera pleins de noeuds
+@onready var player : CharacterBody3D = get_tree().get_first_node_in_group("player") 
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 @onready var attack_timer: Timer = $AttackTimer
 
@@ -25,7 +25,7 @@ var pos_initial : Vector3
 var direction : Vector3
 var derniere_pos : Vector3
 #export
-@export var mode_jeu = "survie" #par defaut les enemy agissent en mode survival #dans scene campagne modif de l'export en campaign
+@export var mode_jeu = "survie" 
 @export var zone : Area3D
 #signaux
 signal mort
@@ -68,7 +68,6 @@ func _physics_process(delta: float) -> void:
 		if etat == "patrouille" and !zone.overlaps_body(self):
 			etat = "retour"
 		
-		#si player entre dans la zone et que enemy etait en patrouille et qu'il voit le joueur -> poursuit
 		if etat != "poursuite" and (zone.overlaps_body(player) or a_portee) and voit_joueur():
 			etat = "poursuite"
 			
@@ -150,8 +149,8 @@ func choisir_animation():
 func voit_joueur() -> bool:
 	var start_eye = $EyePosition.global_position
 	var end_eye = player.get_node("EyePosition").global_position
-	var query = PhysicsRayQueryParameters3D.create(start_eye,end_eye, 1) #voir si il y a un obstacle eviter de tuer player a travers mur
-	var result = get_world_3d().direct_space_state.intersect_ray(query) #tire un trait comme raycast et verifie si objet sur mask1 environnement si non tue player
+	var query = PhysicsRayQueryParameters3D.create(start_eye,end_eye, 1) 
+	var result = get_world_3d().direct_space_state.intersect_ray(query) 
 	return result.is_empty()
 	
 func attempt_to_kill_player():

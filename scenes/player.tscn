@@ -429,8 +429,6 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pldpq")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer/BordsRouges" unique_id=1170298889]
-
 [node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=832562150]
 visible = false
 layout_mode = 3
