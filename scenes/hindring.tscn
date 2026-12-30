@@ -224,10 +224,11 @@ animations = [{
 }]
 
 [node name="Hindring" unique_id=1361488579 instance=ExtResource("1_qokfr")]
+type = "hindring"
 hp = 100
 vitesse_patrouille = 1.5
 vitesse_poursuite = 5.5
-attack_range = 2.0
+attack_range = 1.5
 damage = 20
 
 [node name="AnimatedSprite3D" parent="." index="1" unique_id=1923380524]

@@ -7,6 +7,7 @@ extends CharacterBody3D
 
 #PARAMETRE ENEMY
 #caracteristiques
+@export var type = "ratman"
 @export var hp = 50
 @export var shield = 0
 @export var vitesse_patrouille = 2.0
@@ -32,9 +33,10 @@ signal mort
 func _ready() -> void:
 	if mode_jeu == "survie":
 		move_speed = vitesse_poursuite * 0.8
-		if shield == 0:#seul le outleader pourra tirer de loin 
-			attack_range = 1.5
-			hp = 50 #reduction de la vie hindring juste pour le mode survie
+		if type == "ratman":
+			attack_range = 2.0
+		if type == "hindring":
+			hp = 50 #moins de vie qu'en campagne
 			
 	if mode_jeu == "campagne":
 		direction = Vector3(randf_range(-1, 1),0,randf_range(-1, 1)).normalized()
@@ -60,16 +62,14 @@ func _physics_process(delta: float) -> void:
 		var a_portee = global_position.distance_to(player.global_position) <= attack_range
 			
 		if is_on_wall():
-			direction = get_wall_normal().rotated(Vector3.UP, deg_to_rad(randf_range(-60, 60)))
-			direction.y = 0
-			direction = direction.normalized()
+			direction = Vector3(randf_range(-1, 1),0,randf_range(-1, 1)).normalized()
 			
 		#si l'ennemi depasse la zone de patrouille 
 		if etat == "patrouille" and !zone.overlaps_body(self):
 			etat = "retour"
 		
-		#si player entre dans la zone et que enemy etait en patrouille/retour/recherche et qu'il voit le joueur -> poursuit
-		if (etat == "patrouille" or etat == "retour" or etat == "recherche") and (zone.overlaps_body(player) or a_portee) and voit_joueur():
+		#si player entre dans la zone et que enemy etait en patrouille et qu'il voit le joueur -> poursuit
+		if etat != "poursuite" and (zone.overlaps_body(player) or a_portee) and voit_joueur():
 			etat = "poursuite"
 			
 		if etat == "poursuite":

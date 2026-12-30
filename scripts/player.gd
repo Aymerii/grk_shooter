@@ -149,22 +149,23 @@ func shoot_anim_done():
 func hit(enemy): #je recupere le bon enemy et recevoir dmg qui correspond
 	if dead:
 		return
-	else:	
-		$Sons/HitSound.play()
-		temps_rouge = 0.15
-		if shield >= enemy.damage:
-			shield -= enemy.damage
-		else:
-			hp -= enemy.damage - shield
-			shield = 0
-			
-		if hp <= 0:
-			dead = true
-			$AnimationPlayer.stop()
-			$Sons/DeathSound.play()
-			$CanvasLayer/BlocPV/Valeur.text = "0"
-			$CanvasLayer/DeathScreen.show()
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
+	$Sons/HitSound.play()
+	temps_rouge = 0.15
+	if shield >= enemy.damage:
+		shield -= enemy.damage
+	else:
+		hp -= enemy.damage - shield
+		shield = 0
+		
+	if hp <= 0:
+		dead = true
+		$AnimationPlayer.stop()
+		$CanvasLayer/GunBase.hide()
+		$Sons/DeathSound.play()
+		$CanvasLayer/BlocPV/Valeur.text = "0"
+		$CanvasLayer/DeathScreen.show()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func changer_arme(nom):
 	if !can_shoot:

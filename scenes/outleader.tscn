@@ -208,6 +208,7 @@ animations = [{
 }]
 
 [node name="Outleader" unique_id=1361488579 instance=ExtResource("1_c552w")]
+type = "outleader"
 shield = 50
 vitesse_poursuite = 3.5
 damage = 15
