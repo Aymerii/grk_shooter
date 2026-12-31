@@ -32,11 +32,11 @@ signal mort
 
 func _ready() -> void:
 	if mode_jeu == "survie":
-		move_speed = vitesse_poursuite * 0.8
+		move_speed = vitesse_poursuite * 0.8 #reduction legere vitesse en mode survie
 		if type == "ratman":
-			attack_range = 2.0
+			attack_range = 2.0 #tire à 5m en campagne 
 		if type == "hindring":
-			hp = 50 #moins de vie qu'en campagne
+			hp = 50 #moins de vie en mode survie
 			
 	if mode_jeu == "campagne":
 		direction = Vector3(randf_range(-1, 1),0,randf_range(-1, 1)).normalized()
@@ -122,7 +122,6 @@ func _physics_process(delta: float) -> void:
 func calculer_vue() -> String:
 	var vers_joueur = player.global_position - global_position
 	vers_joueur.y = 0
-	vers_joueur = vers_joueur.normalized()
 	
 	var angle = rad_to_deg(direction.signed_angle_to(vers_joueur, Vector3.UP))
 	
@@ -136,20 +135,20 @@ func calculer_vue() -> String:
 		return "profil2"
 	
 func choisir_animation():
-	var vue = calculer_vue()
 	if animated_sprite_3d.animation.begins_with("attack") and animated_sprite_3d.is_playing():
 		return
 	elif direction == Vector3.ZERO:
-		animated_sprite_3d.play("idle_" + vue)
+		animated_sprite_3d.play("idle_face")
 	else:
-		animated_sprite_3d.play("walk_" + vue)
-	
+		animated_sprite_3d.play("walk_" +calculer_vue())	
+
 func voit_joueur() -> bool:
 	var start_eye = $EyePosition.global_position
 	var end_eye = player.get_node("EyePosition").global_position
 	var query = PhysicsRayQueryParameters3D.create(start_eye,end_eye, 1) 
 	var result = get_world_3d().direct_space_state.intersect_ray(query)
 	return result.is_empty()
+	#return false mode fantome
 	
 func attempt_to_kill_player():
 	var dist_to_player = global_position.distance_to(player.global_position)
@@ -159,12 +158,11 @@ func attempt_to_kill_player():
 	if voit_joueur() and can_attack and !player.dead:
 		can_attack = false
 		player.hit(self) #va permettre de dire a player quel enemy hit 
-		animated_sprite_3d.play("attack_" + calculer_vue())
+		animated_sprite_3d.play("attack_face")
 		attack_timer.start()
 		
 func _on_attack_timer_timeout() -> void:
 	can_attack = true		
-		
 		
 func hit(degats):
 	if shield > 0:
