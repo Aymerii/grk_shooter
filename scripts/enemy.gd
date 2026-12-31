@@ -79,9 +79,9 @@ func _physics_process(delta: float) -> void:
 				direction = player.global_position - global_position
 				direction.y = 0.0 #si joueur saute comme enemy n'a pas de gravité enemy risque de volé
 				direction = direction.normalized()
-				if global_position.distance_to(player.global_position) <= attack_range:
+				if a_portee:
 					direction = Vector3.ZERO
-			else:
+			else: #si il me voit plus
 				temps_recherche = 3.0
 				etat = "recherche"
 			
@@ -97,7 +97,7 @@ func _physics_process(delta: float) -> void:
 				if temps_recherche <= 0.0:
 					etat = "retour"
 			
-		#si player n'est plus dans la zone l'ennemi va voir sa derniere position puis rentre
+		#si player n'est plus dans la zone ni a portée mais que l'ennemi le voit encore, il cherche 1 sec puis rentre
 		if etat == "poursuite" and !zone.overlaps_body(player) and !a_portee:
 			etat = "recherche"
 			temps_recherche = 1.0
@@ -135,7 +135,6 @@ func calculer_vue() -> String:
 	else:
 		return "profil2"
 	
-		
 func choisir_animation():
 	var vue = calculer_vue()
 	if animated_sprite_3d.animation.begins_with("attack") and animated_sprite_3d.is_playing():
@@ -145,12 +144,11 @@ func choisir_animation():
 	else:
 		animated_sprite_3d.play("walk_" + vue)
 	
-	
 func voit_joueur() -> bool:
 	var start_eye = $EyePosition.global_position
 	var end_eye = player.get_node("EyePosition").global_position
 	var query = PhysicsRayQueryParameters3D.create(start_eye,end_eye, 1) 
-	var result = get_world_3d().direct_space_state.intersect_ray(query) 
+	var result = get_world_3d().direct_space_state.intersect_ray(query)
 	return result.is_empty()
 	
 func attempt_to_kill_player():

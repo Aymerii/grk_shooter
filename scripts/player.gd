@@ -23,7 +23,7 @@ var arme = armes["glock"]
 
 #PARAMETRE CONFIG JEU
 static var MOUSE_SENS = 0.1
-static var etats_visibles = true
+static var etats_visibles = false
 
 #ON/OFF
 var can_shoot = true
