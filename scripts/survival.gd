@@ -67,11 +67,11 @@ func ennemi_mort():
 func vague_suivante():
 	vague_num += 1
 	wave_label.visible = true 
-	get_tree().call_group("cercle", "show")
+	$Environment/SpawnPoints.show()
 	chrono = get_tree().create_timer(10.0, false)
 	await chrono.timeout
 	wave_label.visible = false
-	get_tree().call_group("cercle", "hide")
+	$Environment/SpawnPoints.hide()
 	nbr_ennemis = nbr_ennemis_max
 	vague_ennemis(nbr_ennemis_max)
 	

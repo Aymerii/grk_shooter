@@ -183,6 +183,7 @@ func hit(degats):
 		animated_sprite_3d.play("death")
 		$CollisionShape3D.disabled = true
 		mort.emit()
+	#cas où je lui tir dessus !zone
 	elif mode_jeu == "campagne" and etat != "poursuite":
 		derniere_pos = player.global_position
 		derniere_pos.y = 0
